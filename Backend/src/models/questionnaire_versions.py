@@ -3,6 +3,10 @@ from sqlalchemy.dialects.postgresql import JSONB, ARRAY
 from src.database import Base
 
 class QuestionnaireVersion(Base):
+    """
+    One uploaded version of a questionnaire's JSON definition. A questionnaire
+    can have many versions, identified by (questionnaire_id, version).
+    """
     __tablename__ = "questionnaire_versions"
 
     questionnaire_id = Column(String, primary_key=True)

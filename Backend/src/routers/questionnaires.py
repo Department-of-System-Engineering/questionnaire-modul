@@ -1,7 +1,9 @@
-from fastapi import APIRouter, Depends
+from typing import Any
+
+from fastapi import APIRouter, status
 from sqlalchemy import select
 
-from ..database import get_db
+from ..database import DbSession
 from ..models.questionnaire_versions import QuestionnaireVersion
 from ..models.schemas import QuestionnaireList
 #from src.auth import get_api_key
@@ -9,44 +11,33 @@ from ..models.schemas import QuestionnaireList
 router = APIRouter()
 
 @router.get("/questionnaires",
-            response_model=QuestionnaireList,
-            responses={401:{"description": "Missing or invalid API key"}})
-def get_questionnaires(db=Depends(get_db)):
-
-    """Return the list of available questionnaires.
-
-    Each questionnaire appears once, with all of its uploaded versions and the
-    languages available in each. Versions are ordered oldest to newest, so the
-    latest version is at the end of the list, and the questionnaire's name is
-    taken from that latest version. Questionnaires are not created through the
-    API; they come from the uploaded definition files.
-
-    Args:
-        db: Database session (injected).
-
-    Returns:
-        The list of questionnaires, each with its id, name and versions.
+            responses={status.HTTP_401_UNAUTHORIZED: {"description": "Missing or invalid API key"}})
+def get_questionnaires(db: DbSession) -> QuestionnaireList:
+    """Return all available questionnaires, each once, with its uploaded
+    versions (oldest to newest) and their languages. The questionnaire's name
+    is taken from its latest version.
     """
-
-    rows = db.scalars(
+    questionnaire_versions = db.scalars(
         select(QuestionnaireVersion).order_by(
             QuestionnaireVersion.questionnaire_id,
             QuestionnaireVersion.created_at
         )
     ).all()
 
-    grouped: dict[str, dict] = {}
-    for row in rows:
-        q = grouped.setdefault(
-            row.questionnaire_id,
+    questionnaires_by_id: dict[str, dict[str, Any]] = {}
+    for questionnaire_version in questionnaire_versions:
+        questionnaire = questionnaires_by_id.setdefault(
+            questionnaire_version.questionnaire_id,
             {
-                "id": row.questionnaire_id,
-                "name": row.name,
+                "id": questionnaire_version.questionnaire_id,
+                "name": questionnaire_version.name,
                 "versions": [],
             }
         )
-        q["name"] = row.name
-        q["versions"].append({"version": row.version, "languages": list(row.languages)})
+        questionnaire["name"] = questionnaire_version.name
+        questionnaire["versions"].append({
+            "version": questionnaire_version.version,
+            "languages": list(questionnaire_version.languages)
+        })
 
-    
-    return {"questionnaires": list(grouped.values())}
+    return QuestionnaireList.model_validate({"questionnaires": list(questionnaires_by_id.values())})

@@ -4,6 +4,11 @@ from src.database import Base
 
 
 class ApiKey(Base):
+    """
+    An API key a client uses to authenticate against the API.
+    Only the hash is stored, never the key itself; it is matched against the
+    ``X-API-KEY`` header. Responses reference the key that created them.
+    """
     __tablename__ = "api_keys"
 
     id = Column(Integer, Identity(always=True), primary_key=True)

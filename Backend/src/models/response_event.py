@@ -5,6 +5,10 @@ from src.database import Base
 
 
 class ResponseEvent(Base):
+    """
+    A timestamped event recorded while a participant fills in a questionnaire.
+    Events are kept even if the response is aborted.
+    """
     __tablename__ = "response_events"
 
     id = Column(BigInteger, Identity(always=True), primary_key=True)

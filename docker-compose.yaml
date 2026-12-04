@@ -12,6 +12,11 @@ services:
       - postgres_data:/var/lib/postgresql/data
       - ./Database/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql
       - ./Database/seed.sql:/docker-entrypoint-initdb.d/02_seed.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kerdoiv_Admin -d kerdoiv"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
 
   pgadmin:
     image: dpage/pgadmin4
@@ -24,7 +29,25 @@ services:
     volumes:
       - pgadmin_data:/var/lib/pgadmin
     depends_on:
-      - db
+      db:
+        condition: service_healthy
+
+  backend:
+    build:
+      context: ./Backend
+      dockerfile: Dockerfile
+    container_name: kerdoiv-backend
+    environment:
+      # Use service name "db" and internal port 5432 inside the Docker network
+      DATABASE_URL: postgresql://kerdoiv_Admin:Admin123@db:5432/kerdoiv
+    ports:
+      - "8000:8000"
+    volumes:
+      # Mount source directory for live code reloads during development
+      - ./Backend/src:/app/Backend/src
+    depends_on:
+      db:
+        condition: service_healthy
 
 volumes:
   postgres_data:

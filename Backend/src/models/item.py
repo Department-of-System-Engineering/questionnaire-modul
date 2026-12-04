@@ -8,6 +8,9 @@ from src.database import Base
 
 
 class Item(Base):
+    """A single item (question) of a questionnaire version, extracted from its
+    JSON definition. ``item_id`` is unique within its version.
+    """
     __tablename__ = "items"
     __table_args__ = (
         ForeignKeyConstraint(
