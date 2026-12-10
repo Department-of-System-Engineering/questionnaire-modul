@@ -6,6 +6,8 @@ services:
       POSTGRES_USER: kerdoiv_Admin
       POSTGRES_PASSWORD: Admin123
       POSTGRES_DB: kerdoiv
+    networks:
+      - shared-network
     ports:
       - "5433:5432"
     volumes:
@@ -16,7 +18,7 @@ services:
       test: ["CMD-SHELL", "pg_isready -U kerdoiv_Admin -d kerdoiv"]
       interval: 5s
       timeout: 5s
-      retries: 5
+      retries: 5a
 
   pgadmin:
     image: dpage/pgadmin4
@@ -37,6 +39,8 @@ services:
       context: ./Backend
       dockerfile: Dockerfile
     container_name: kerdoiv-backend
+    networks:
+      - shared-network
     environment:
       # Use service name "db" and internal port 5432 inside the Docker network
       DATABASE_URL: postgresql://kerdoiv_Admin:Admin123@db:5432/kerdoiv
@@ -52,3 +56,7 @@ services:
 volumes:
   postgres_data:
   pgadmin_data:
+
+networks:
+  shared-network:
+    external: true
