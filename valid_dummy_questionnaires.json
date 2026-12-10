@@ -1,0 +1,128 @@
+{
+  "questionnaires": [
+    {
+      "id": "dssq_pre",
+      "name": {
+        "en": "Pre-task questionnaire",
+        "hu": "Feladat előtti kérdőív"
+      },
+      "version": "0.1",
+      "languages": ["en", "hu"],
+      "scales": {
+        "truth5": {
+          "values": [1, 2, 3, 4, 5],
+          "labels": {
+            "en": [
+              "Definitely false",
+              "Somewhat false",
+              "Neither true nor false",
+              "Somewhat true",
+              "Definitely true"
+            ],
+            "hu": [
+              "Határozottan hamis",
+              "Inkabb hamis",
+              "Sem igaz, sem hamis",
+              "Inkább igaz",
+              "Határozottan igaz"
+            ]
+          }
+        }
+      },
+      "pages": [
+        {
+          "id": "p0",
+          "items": [
+            {
+              "id": "instr_pre",
+              "type": "info",
+              "text": {
+                "en": "This questionnaire is concerned with your feelings and thoughts at the moment.",
+                "hu": "Ez a kérdőív a jelenlegi érzéseiddel és gondolataiddal foglalkozik."
+              },
+              "min_display_s": 3
+            }
+          ]
+        },
+        {
+          "id": "p1",
+          "items": [
+            {
+              "id": "q01",
+              "type": "likert",
+              "scale": "truth5",
+              "required": true,
+              "text": {
+                "en": "I feel relaxed right now.",
+                "hu": "Most nyugodtnak érzem magam."
+              }
+            },
+            {
+              "id": "q02",
+              "type": "text_short",
+              "required": false,
+              "show_if": "q01 >= 4",
+              "max_length": 120,
+              "text": {
+                "en": "What helps you feel relaxed right now?",
+                "hu": "Mi segít abban, hogy most nyugodtnak érezd magad?"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "session_feedback",
+      "name": {
+        "en": "Session feedback",
+        "hu": "Munkamenet visszajelzés"
+      },
+      "version": "1.0",
+      "languages": ["en", "hu"],
+      "pages": [
+        {
+          "id": "p_main",
+          "items": [
+            {
+              "id": "device_used",
+              "type": "single_choice",
+              "required": true,
+              "other_text": true,
+              "options": [
+                {
+                  "code": "vr",
+                  "text": { "en": "VR headset", "hu": "VR szemüveg" }
+                },
+                {
+                  "code": "desktop",
+                  "text": { "en": "Desktop PC", "hu": "Asztali gép" }
+                }
+              ],
+              "text": {
+                "en": "Which device did you use?",
+                "hu": "Melyik eszközt használtad?"
+              }
+            },
+            {
+              "id": "comfort_slider",
+              "type": "slider",
+              "required": true,
+              "min": 0,
+              "max": 10,
+              "step": 0.5,
+              "anchors": [
+                { "en": "No discomfort", "hu": "Nincs kellemetlenség" },
+                { "en": "Severe discomfort", "hu": "Erős kellemetlenség" }
+              ],
+              "text": {
+                "en": "Rate your overall comfort level.",
+                "hu": "Értékeld az általános komfortérzetedet."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

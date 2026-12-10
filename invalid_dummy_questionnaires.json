@@ -1,0 +1,52 @@
+{
+  "questionnaires": [
+    {
+      "id": "broken_form_one",
+      "name": {
+        "en": "Broken form one"
+      },
+      "version": "0.1",
+      "languages": ["en", "hu"],
+      "scales": {
+        "scale3": {
+          "values": [1, 2, 3],
+          "labels": {
+            "en": ["Low", "High"]
+          }
+        }
+      },
+      "pages": [
+        {
+          "id": "p1",
+          "items": [
+            {
+              "id": "dup_id",
+              "type": "likert",
+              "required": true,
+              "text": {
+                "en": "Missing scale and missing hu translation"
+              }
+            },
+            {
+              "id": "dup_id",
+              "type": "text_short",
+              "show_if": "later_q == 'yes'",
+              "text": {
+                "en": "References a later item",
+                "hu": "Későbbi tételre hivatkozik"
+              }
+            },
+            {
+              "id": "later_q",
+              "type": "text_short",
+              "text": {
+                "en": "Defined too late",
+                "hu": "Túl későn definiált"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
