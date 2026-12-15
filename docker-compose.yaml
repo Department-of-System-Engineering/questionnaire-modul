@@ -18,7 +18,7 @@ services:
       test: ["CMD-SHELL", "pg_isready -U kerdoiv_Admin -d kerdoiv"]
       interval: 5s
       timeout: 5s
-      retries: 5a
+      retries: 5
 
   pgadmin:
     image: dpage/pgadmin4
@@ -49,6 +49,8 @@ services:
     volumes:
       # Mount source directory for live code reloads during development
       - ./Backend/src:/app/Backend/src
+      - ./Backend/Validator:/app/Backend/Validator
+      - ./Backend/base_questionnaires.json:/app/Backend/base_questionnaires.json
     depends_on:
       db:
         condition: service_healthy
