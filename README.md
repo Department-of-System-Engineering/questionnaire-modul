@@ -9,16 +9,23 @@ Kérdőívek, válaszadások és eseménynaplók kezelésére szolgáló REST AP
 ## Indítás és leállítás
 
 1. **Konfigurációs fájlok, és a virtuális környezet** (a Backend mappában):
+
    **_Virtuális Környezet_**
+
+   ```bash
    cd "C:\MK_MTFKF\Questionaire Module\questionnaire-modul\Backend"
    python -m venv .venv
    .\.venv\Scripts\Activate.ps1
    pip install -r requirements.txt
+   ```
 
-**_Konfigurációs Fájl_**
-Backend/.env
-DATABASE_URL=postgresql://kerdoiv_Admin:Admin123@localhost:5433/kerdoiv
-BASE_URL=http://localhost:8080
+   **_Konfigurációs Fájl_**
+
+   ```bash
+   Backend/.env
+   DATABASE_URL=postgresql://kerdoiv_Admin:Admin123@localhost:5433/kerdoiv
+   BASE_URL=http://localhost:8080
+   ```
 
 2. **Alkalmazás indítása** (a repó gyökérkönyvtárából):
 
