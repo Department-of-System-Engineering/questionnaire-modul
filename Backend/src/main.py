@@ -1,5 +1,6 @@
 #region API imports
 from fastapi import FastAPI, Depends
+from fastapi.middleware.cors import CORSMiddleware
 from src.auth import verify_api_key
 from src.routers import questionnaires, responses, dev_tools
 #endregion
@@ -157,6 +158,14 @@ async def _lifespan(app: FastAPI) -> AsyncIterator[None]:
 
 #region Application instance
 app = FastAPI(title="Questionnaire Module API", version="1.0.0", lifespan=_lifespan)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"]
+)
 
 app.include_router(questionnaires.router, dependencies=[Depends(verify_api_key)], tags=["questionnaires"])
 app.include_router(responses.router, dependencies=[Depends(verify_api_key)], tags=["responses"])
