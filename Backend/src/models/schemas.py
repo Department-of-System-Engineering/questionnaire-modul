@@ -36,7 +36,7 @@ class StartResponseResult(BaseModel):
     """Result of starting a response, with the URL where it is displayed."""
     response_id: str
     status: Status
-    display_url: str
+    questionnaire: dict[str, Any]
 
 class ResponseStatus(BaseModel):
     """Current status and timing of a response."""

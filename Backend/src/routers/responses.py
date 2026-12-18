@@ -177,8 +177,8 @@ def submit_response(
     api_key: VerifiedApiKey,
 ) -> StartResponseResult:
     """Start a new response (status `in_progress`) for the questionnaire in the
-    path. If no `version` is sent, the latest uploaded version is used, and the
-    response is tied to that exact version.
+    path and return its full definition. If no `version` is sent, the latest
+    uploaded version is used, and the response is tied to that exact version.
     """
     questionnaire_version = _find_questionnaire_version(db, questionnaire_id, start_request.version)
     _validate_start_request(start_request, questionnaire_version)
@@ -202,7 +202,7 @@ def submit_response(
     return StartResponseResult.model_validate({
         "response_id": str(questionnaire_response.id),
         "status": questionnaire_response.status,
-        "display_url": f"{settings.base_url}/r/{questionnaire_response.id}",
+        "questionnaire": questionnaire_version.definition,
     })
 
 

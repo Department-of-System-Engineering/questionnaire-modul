@@ -30,3 +30,5 @@ def health_check(db: DbSession) -> HealthStatus:
         )
 
     return HealthStatus(status=HealthState.OK)
+
+

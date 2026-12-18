@@ -1,0 +1,15 @@
+{
+  "python.testing.unittestEnabled": false,
+  "python.testing.pytestEnabled": true,
+  "python.testing.unittestArgs": [
+    "-v",
+    "-s",
+    "./Backend/tests",
+    "-t",
+    "./Backend",
+    "-p",
+    "test_*.py"
+  ],
+  "python.testing.cwd": "${workspaceFolder}",
+  "python.testing.pytestArgs": ["."]
+}
