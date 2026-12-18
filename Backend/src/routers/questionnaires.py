@@ -6,7 +6,6 @@ from sqlalchemy import select
 from ..database import DbSession
 from ..models.questionnaire_versions import QuestionnaireVersion
 from ..models.schemas import QuestionnaireList
-#from src.auth import get_api_key
 
 router = APIRouter()
 

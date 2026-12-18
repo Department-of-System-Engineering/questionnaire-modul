@@ -13,8 +13,8 @@ from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any
-from sqlalchemy import delete
-from sqlalchemy.exc import IntegrityError, SQLAlchemyError
+from sqlalchemy import select
+from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 from Validator.questionnaire_validator import collect_validation_errors
 from src.database import SessionLocal
@@ -99,49 +99,69 @@ def _build_item_rows(questionnaire: dict[str, Any]) -> list[Item]:
     ]
 
 
-def _clear_stored_questionnaires(db: Session) -> None:
-    """Delete every stored questionnaire version together with its items."""
-    try:
-        db.execute(delete(Item))
-        db.execute(delete(QuestionnaireVersion))
-    except IntegrityError as integrity_error:
-        raise RuntimeError(
-            "Cannot clear the questionnaire_versions table because stored responses "
-            "still reference it. Delete those responses first."
-        ) from integrity_error
+def _read_stored_hashes(db: Session) -> dict[tuple[str, str], str]:
+    """Return the stored hash of every questionnaire version, keyed by id and version."""
+    rows = db.execute(
+        select(
+            QuestionnaireVersion.questionnaire_id,
+            QuestionnaireVersion.version,
+            QuestionnaireVersion.hash,
+        )
+    ).all()
+    return {
+        (questionnaire_id, version): stored_hash
+        for questionnaire_id, version, stored_hash in rows
+    }
+
+
+def _select_new_questionnaires(
+    questionnaires: list[dict[str, Any]],
+    stored_hashes: dict[tuple[str, str], str],
+) -> list[dict[str, Any]]:
+    """Return the questionnaires not stored yet, raising if a stored version was edited."""
+    new_questionnaires: list[dict[str, Any]] = []
+    for questionnaire in questionnaires:
+        questionnaire_key = (questionnaire["id"], questionnaire["version"])
+        stored_hash = stored_hashes.get(questionnaire_key)
+        if stored_hash is None:
+            new_questionnaires.append(questionnaire)
+        elif stored_hash != _hash_questionnaire(questionnaire):
+            raise ValueError(
+                f"Questionnaire '{questionnaire_key[0]}' version '{questionnaire_key[1]}' "
+                "was changed after it was stored; bump its version instead of editing it"
+            )
+    return new_questionnaires
 
 
 def load_base_questionnaires(db: Session, questionnaires_path: Path) -> int:
-    """Validate the questionnaires JSON file and make the database hold exactly its questionnaires.
+    """Validate the questionnaires JSON file and store the versions that are not in the database yet.
 
-    All stored questionnaire versions and their items are deleted first, then the ones defined
-    in the file are inserted, in a single transaction. If validation or any database step
-    fails, the database is left unchanged.
+    Stored versions are never deleted or modified, so existing responses always keep the exact
+    questionnaire they were filled in. Everything is inserted in a single transaction.
 
     Args:
-        db: Database session used for the whole replacement.
+        db: Database session used for the insert.
         questionnaires_path: Path of the JSON file with the top-level `questionnaires` list.
     Returns:
-        The number of questionnaire versions stored.
+        The number of newly stored questionnaire versions.
     Raises:
-        ValueError: If the file fails validation.
-        RuntimeError: If stored responses still reference the questionnaires to be cleared.
+        ValueError: If the file fails validation or changes an already stored version.
     """
     questionnaires = _read_validated_questionnaires(questionnaires_path)
-    version_rows = [_build_version_row(questionnaire) for questionnaire in questionnaires]
+    new_questionnaires = _select_new_questionnaires(questionnaires, _read_stored_hashes(db))
+    version_rows = [_build_version_row(questionnaire) for questionnaire in new_questionnaires]
     item_rows = [
         item_row
-        for questionnaire in questionnaires
+        for questionnaire in new_questionnaires
         for item_row in _build_item_rows(questionnaire)
     ]
 
     try:
-        _clear_stored_questionnaires(db)
         db.add_all(version_rows)
         db.flush()
         db.add_all(item_rows)
         db.commit()
-    except (SQLAlchemyError, RuntimeError):
+    except SQLAlchemyError:
         db.rollback()
         raise
     return len(version_rows)
@@ -152,7 +172,7 @@ async def _lifespan(app: FastAPI) -> AsyncIterator[None]:
     """Load the base questionnaires into the database before the API starts serving."""
     with SessionLocal() as db:
         stored_count = load_base_questionnaires(db, _BASE_QUESTIONNAIRES_PATH)
-    logger.info("Loaded %d base questionnaire version(s) into the database", stored_count)
+    logger.info("Stored %d new base questionnaire version(s)", stored_count)
     yield
 #endregion
 

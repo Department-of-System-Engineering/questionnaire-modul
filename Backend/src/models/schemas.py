@@ -99,3 +99,7 @@ class Event(BaseModel):
 class HealthStatus(BaseModel):
     """Result of the health check."""
     status: HealthState
+
+class SubmitAnswersRequest(BaseModel):
+    """Request body for submitting answers to a questionnaire."""
+    answers: list[Answer]
