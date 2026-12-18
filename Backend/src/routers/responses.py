@@ -3,17 +3,17 @@ import uuid
 from fastapi import APIRouter, HTTPException, Path, Query, status
 from sqlalchemy import select, and_, func, update
 from sqlalchemy.orm import Session
-from typing import Annotated
+from typing import Annotated, Any
 
 from ..auth import VerifiedApiKey
-from ..models.schemas import StartResponseResult, StartResponseRequest, GroupResponses, ResponseStatus, Answers, Event
+from ..models.schemas import StartResponseResult, StartResponseRequest, GroupResponses, ResponseStatus, Answers, Event, SubmitAnswersRequest
 from ..models.enums import Occasion, Status
 from ..models.response import Response
 from ..models.questionnaire_versions import QuestionnaireVersion
 from ..models.api_key import ApiKey
 from ..models.response_event import ResponseEvent
 from ..database import DbSession
-from src.config import settings
+from Validator.answer_validator import collect_answer_errors
 
 router = APIRouter()
 
@@ -157,6 +157,25 @@ def _validate_start_request(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="cycle_number is required for between_cycles",
         )
+
+def _ensure_answers_valid(
+    definition: dict[str, Any],
+    answers: list[dict[str, Any]],
+) -> None:
+    """Raise 400 listing every problem if the answers do not fit the questionnaire definition.
+
+    Args:
+        definition: The questionnaire definition of the response's version.
+        answers: The submitted answers as plain dicts.
+    Raises:
+        HTTPException: 400 with the list of pointer/message errors.
+    """
+    validation_errors = collect_answer_errors(definition, answers)
+    if validation_errors:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=validation_errors,
+        )
 #endregion
 
 #region endpoints
@@ -177,8 +196,8 @@ def submit_response(
     api_key: VerifiedApiKey,
 ) -> StartResponseResult:
     """Start a new response (status `in_progress`) for the questionnaire in the
-    path. If no `version` is sent, the latest uploaded version is used, and the
-    response is tied to that exact version.
+    path and return its full definition. If no `version` is sent, the latest
+    uploaded version is used, and the response is tied to that exact version.
     """
     questionnaire_version = _find_questionnaire_version(db, questionnaire_id, start_request.version)
     _validate_start_request(start_request, questionnaire_version)
@@ -202,7 +221,7 @@ def submit_response(
     return StartResponseResult.model_validate({
         "response_id": str(questionnaire_response.id),
         "status": questionnaire_response.status,
-        "display_url": f"{settings.base_url}/r/{questionnaire_response.id}",
+        "questionnaire": questionnaire_version.definition,
     })
 
 
@@ -320,4 +339,42 @@ def get_events(
 
     return [Event.model_validate(event, from_attributes=True) for event in events]
 
+
+@router.put("/responses/{id}/answers",
+            responses={**_BAD_REQUEST, **_UNAUTHORIZED, **_RESPONSE_NOT_FOUND,
+                        status.HTTP_409_CONFLICT: {"description": "Response already completed or aborted"}
+                    })
+def update_answers(
+    id: str,
+    answers_request: SubmitAnswersRequest,
+    db: DbSession,
+) -> ResponseStatus:
+    """Replace the answers of a running response with the submitted ones, after
+    checking them against the questionnaire version the response belongs to.
+    Only `in_progress` responses can be updated; others are never modified.
+    """
+    questionnaire_response = _get_response_or_404(db, id)
+    questionnaire_version = db.get(
+        QuestionnaireVersion,
+        (questionnaire_response.questionnaire_id, questionnaire_response.version),
+    )
+    answers = [answer.model_dump(mode="json") for answer in answers_request.answers]
+    _ensure_answers_valid(questionnaire_version.definition, answers)
+
+    result = db.execute(
+        update(Response)
+        .where(Response.id == questionnaire_response.id, Response.status == Status.IN_PROGRESS)
+        .values(answers=answers)
+    )
+    db.commit()
+    db.refresh(questionnaire_response)
+
+    if result.rowcount == 0:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail=f"Response is already {questionnaire_response.status}",
+        )
+    return _build_response_status(questionnaire_response)
+
 #endregion
+#TODO: Add endpoint to submit a response as completed, with final answers.

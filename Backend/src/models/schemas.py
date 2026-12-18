@@ -36,7 +36,7 @@ class StartResponseResult(BaseModel):
     """Result of starting a response, with the URL where it is displayed."""
     response_id: str
     status: Status
-    display_url: str
+    questionnaire: dict[str, Any]
 
 class ResponseStatus(BaseModel):
     """Current status and timing of a response."""
@@ -99,3 +99,7 @@ class Event(BaseModel):
 class HealthStatus(BaseModel):
     """Result of the health check."""
     status: HealthState
+
+class SubmitAnswersRequest(BaseModel):
+    """Request body for submitting answers to a questionnaire."""
+    answers: list[Answer]

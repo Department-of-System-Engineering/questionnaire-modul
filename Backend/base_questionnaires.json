@@ -1,0 +1,4368 @@
+{
+  "questionnaires": [
+    {
+      "id": "sized_10",
+      "name": {
+        "en": "10-item questionnaire",
+        "hu": "10 tételes kérdőív"
+      },
+      "version": "1.0",
+      "languages": ["en", "hu"],
+      "scales": {
+        "agree5": {
+          "values": [1, 2, 3, 4, 5],
+          "labels": {
+            "en": [
+              "Strongly disagree",
+              "Disagree",
+              "Neutral",
+              "Agree",
+              "Strongly agree"
+            ],
+            "hu": [
+              "Egyáltalán nem értek egyet",
+              "Nem értek egyet",
+              "Semleges",
+              "Egyetértek",
+              "Teljesen egyetértek"
+            ]
+          }
+        }
+      },
+      "pages": [
+        {
+          "id": "page_01",
+          "items": [
+            {
+              "id": "q001",
+              "type": "info",
+              "min_display_s": 2,
+              "text": {
+                "en": "Please read each question carefully before answering.",
+                "hu": "Kérjük, válaszadás előtt olvasd el figyelmesen a kérdéseket."
+              }
+            },
+            {
+              "id": "q002",
+              "type": "likert",
+              "scale": "agree5",
+              "required": true,
+              "text": {
+                "en": "Statement 2 describes me well.",
+                "hu": "A(z) 2. állítás jól leír engem."
+              }
+            },
+            {
+              "id": "q003",
+              "type": "single_choice",
+              "required": true,
+              "options": [
+                {
+                  "code": "a",
+                  "text": {
+                    "en": "Option A",
+                    "hu": "A opció"
+                  }
+                },
+                {
+                  "code": "b",
+                  "text": {
+                    "en": "Option B",
+                    "hu": "B opció"
+                  }
+                },
+                {
+                  "code": "c",
+                  "text": {
+                    "en": "Option C",
+                    "hu": "C opció"
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 3: pick one option.",
+                "hu": "3. kérdés: válassz egy opciót."
+              }
+            },
+            {
+              "id": "q004",
+              "type": "multi_choice",
+              "required": false,
+              "min_select": 0,
+              "max_select": 2,
+              "options": [
+                {
+                  "code": "a",
+                  "text": {
+                    "en": "Option A",
+                    "hu": "A opció"
+                  }
+                },
+                {
+                  "code": "b",
+                  "text": {
+                    "en": "Option B",
+                    "hu": "B opció"
+                  }
+                },
+                {
+                  "code": "c",
+                  "text": {
+                    "en": "Option C",
+                    "hu": "C opció"
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 4: pick up to two options.",
+                "hu": "4. kérdés: válassz legfeljebb kettőt."
+              }
+            },
+            {
+              "id": "q005",
+              "type": "slider",
+              "required": true,
+              "min": 0,
+              "max": 10,
+              "step": 1,
+              "text": {
+                "en": "Question 5: rate on the slider.",
+                "hu": "5. kérdés: értékeld a csúszkán."
+              }
+            },
+            {
+              "id": "q006",
+              "type": "numeric",
+              "required": false,
+              "integer": true,
+              "min": 0,
+              "max": 100,
+              "unit": "min",
+              "text": {
+                "en": "Question 6: enter a whole number.",
+                "hu": "6. kérdés: adj meg egy egész számot."
+              }
+            },
+            {
+              "id": "q007",
+              "type": "dropdown",
+              "required": true,
+              "options": [
+                {
+                  "code": "low",
+                  "text": {
+                    "en": "Low",
+                    "hu": "Alacsony"
+                  }
+                },
+                {
+                  "code": "medium",
+                  "text": {
+                    "en": "Medium",
+                    "hu": "Közepes"
+                  }
+                },
+                {
+                  "code": "high",
+                  "text": {
+                    "en": "High",
+                    "hu": "Magas"
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 7: choose a level.",
+                "hu": "7. kérdés: válassz szintet."
+              }
+            },
+            {
+              "id": "q008",
+              "type": "vas",
+              "required": true,
+              "length_mm": 100,
+              "anchors": [
+                {
+                  "en": "Not at all",
+                  "hu": "Egyáltalán nem"
+                },
+                {
+                  "en": "Extremely",
+                  "hu": "Rendkívül"
+                }
+              ],
+              "text": {
+                "en": "Question 8: mark your level.",
+                "hu": "8. kérdés: jelöld meg a szinted."
+              }
+            },
+            {
+              "id": "q009",
+              "type": "semantic_differential",
+              "required": true,
+              "left": {
+                "en": "Calm",
+                "hu": "Nyugodt"
+              },
+              "right": {
+                "en": "Tense",
+                "hu": "Feszült"
+              },
+              "points": 7,
+              "text": {
+                "en": "Question 9: how do you feel?",
+                "hu": "9. kérdés: hogy érzed magad?"
+              }
+            },
+            {
+              "id": "q010",
+              "type": "matrix",
+              "scale": "agree5",
+              "required": true,
+              "statements": [
+                {
+                  "id": "q010_first",
+                  "text": {
+                    "en": "Matrix 10, first statement.",
+                    "hu": "10. mátrix, első állítás."
+                  }
+                },
+                {
+                  "id": "q010_second",
+                  "text": {
+                    "en": "Matrix 10, second statement.",
+                    "hu": "10. mátrix, második állítás."
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 10: rate each statement.",
+                "hu": "10. kérdés: értékeld az állításokat."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sized_30",
+      "name": {
+        "en": "30-item questionnaire",
+        "hu": "30 tételes kérdőív"
+      },
+      "version": "1.0",
+      "languages": ["en", "hu"],
+      "scales": {
+        "agree5": {
+          "values": [1, 2, 3, 4, 5],
+          "labels": {
+            "en": [
+              "Strongly disagree",
+              "Disagree",
+              "Neutral",
+              "Agree",
+              "Strongly agree"
+            ],
+            "hu": [
+              "Egyáltalán nem értek egyet",
+              "Nem értek egyet",
+              "Semleges",
+              "Egyetértek",
+              "Teljesen egyetértek"
+            ]
+          }
+        }
+      },
+      "pages": [
+        {
+          "id": "page_01",
+          "items": [
+            {
+              "id": "q001",
+              "type": "info",
+              "min_display_s": 2,
+              "text": {
+                "en": "Please read each question carefully before answering.",
+                "hu": "Kérjük, válaszadás előtt olvasd el figyelmesen a kérdéseket."
+              }
+            },
+            {
+              "id": "q002",
+              "type": "likert",
+              "scale": "agree5",
+              "required": true,
+              "text": {
+                "en": "Statement 2 describes me well.",
+                "hu": "A(z) 2. állítás jól leír engem."
+              }
+            },
+            {
+              "id": "q003",
+              "type": "single_choice",
+              "required": true,
+              "options": [
+                {
+                  "code": "a",
+                  "text": {
+                    "en": "Option A",
+                    "hu": "A opció"
+                  }
+                },
+                {
+                  "code": "b",
+                  "text": {
+                    "en": "Option B",
+                    "hu": "B opció"
+                  }
+                },
+                {
+                  "code": "c",
+                  "text": {
+                    "en": "Option C",
+                    "hu": "C opció"
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 3: pick one option.",
+                "hu": "3. kérdés: válassz egy opciót."
+              }
+            },
+            {
+              "id": "q004",
+              "type": "multi_choice",
+              "required": false,
+              "min_select": 0,
+              "max_select": 2,
+              "options": [
+                {
+                  "code": "a",
+                  "text": {
+                    "en": "Option A",
+                    "hu": "A opció"
+                  }
+                },
+                {
+                  "code": "b",
+                  "text": {
+                    "en": "Option B",
+                    "hu": "B opció"
+                  }
+                },
+                {
+                  "code": "c",
+                  "text": {
+                    "en": "Option C",
+                    "hu": "C opció"
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 4: pick up to two options.",
+                "hu": "4. kérdés: válassz legfeljebb kettőt."
+              }
+            },
+            {
+              "id": "q005",
+              "type": "slider",
+              "required": true,
+              "min": 0,
+              "max": 10,
+              "step": 1,
+              "text": {
+                "en": "Question 5: rate on the slider.",
+                "hu": "5. kérdés: értékeld a csúszkán."
+              }
+            },
+            {
+              "id": "q006",
+              "type": "numeric",
+              "required": false,
+              "integer": true,
+              "min": 0,
+              "max": 100,
+              "unit": "min",
+              "text": {
+                "en": "Question 6: enter a whole number.",
+                "hu": "6. kérdés: adj meg egy egész számot."
+              }
+            },
+            {
+              "id": "q007",
+              "type": "dropdown",
+              "required": true,
+              "options": [
+                {
+                  "code": "low",
+                  "text": {
+                    "en": "Low",
+                    "hu": "Alacsony"
+                  }
+                },
+                {
+                  "code": "medium",
+                  "text": {
+                    "en": "Medium",
+                    "hu": "Közepes"
+                  }
+                },
+                {
+                  "code": "high",
+                  "text": {
+                    "en": "High",
+                    "hu": "Magas"
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 7: choose a level.",
+                "hu": "7. kérdés: válassz szintet."
+              }
+            },
+            {
+              "id": "q008",
+              "type": "vas",
+              "required": true,
+              "length_mm": 100,
+              "anchors": [
+                {
+                  "en": "Not at all",
+                  "hu": "Egyáltalán nem"
+                },
+                {
+                  "en": "Extremely",
+                  "hu": "Rendkívül"
+                }
+              ],
+              "text": {
+                "en": "Question 8: mark your level.",
+                "hu": "8. kérdés: jelöld meg a szinted."
+              }
+            },
+            {
+              "id": "q009",
+              "type": "semantic_differential",
+              "required": true,
+              "left": {
+                "en": "Calm",
+                "hu": "Nyugodt"
+              },
+              "right": {
+                "en": "Tense",
+                "hu": "Feszült"
+              },
+              "points": 7,
+              "text": {
+                "en": "Question 9: how do you feel?",
+                "hu": "9. kérdés: hogy érzed magad?"
+              }
+            },
+            {
+              "id": "q010",
+              "type": "matrix",
+              "scale": "agree5",
+              "required": true,
+              "statements": [
+                {
+                  "id": "q010_first",
+                  "text": {
+                    "en": "Matrix 10, first statement.",
+                    "hu": "10. mátrix, első állítás."
+                  }
+                },
+                {
+                  "id": "q010_second",
+                  "text": {
+                    "en": "Matrix 10, second statement.",
+                    "hu": "10. mátrix, második állítás."
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 10: rate each statement.",
+                "hu": "10. kérdés: értékeld az állításokat."
+              }
+            }
+          ]
+        },
+        {
+          "id": "page_02",
+          "items": [
+            {
+              "id": "q011",
+              "type": "text_short",
+              "required": false,
+              "max_length": 120,
+              "text": {
+                "en": "Question 11: explain briefly.",
+                "hu": "11. kérdés: röviden fejtsd ki."
+              }
+            },
+            {
+              "id": "q012",
+              "type": "likert",
+              "scale": "agree5",
+              "required": true,
+              "text": {
+                "en": "Statement 12 describes me well.",
+                "hu": "A(z) 12. állítás jól leír engem."
+              }
+            },
+            {
+              "id": "q013",
+              "type": "single_choice",
+              "required": true,
+              "options": [
+                {
+                  "code": "a",
+                  "text": {
+                    "en": "Option A",
+                    "hu": "A opció"
+                  }
+                },
+                {
+                  "code": "b",
+                  "text": {
+                    "en": "Option B",
+                    "hu": "B opció"
+                  }
+                },
+                {
+                  "code": "c",
+                  "text": {
+                    "en": "Option C",
+                    "hu": "C opció"
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 13: pick one option.",
+                "hu": "13. kérdés: válassz egy opciót."
+              }
+            },
+            {
+              "id": "q014",
+              "type": "multi_choice",
+              "required": false,
+              "min_select": 0,
+              "max_select": 2,
+              "options": [
+                {
+                  "code": "a",
+                  "text": {
+                    "en": "Option A",
+                    "hu": "A opció"
+                  }
+                },
+                {
+                  "code": "b",
+                  "text": {
+                    "en": "Option B",
+                    "hu": "B opció"
+                  }
+                },
+                {
+                  "code": "c",
+                  "text": {
+                    "en": "Option C",
+                    "hu": "C opció"
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 14: pick up to two options.",
+                "hu": "14. kérdés: válassz legfeljebb kettőt."
+              }
+            },
+            {
+              "id": "q015",
+              "type": "slider",
+              "required": true,
+              "min": 0,
+              "max": 10,
+              "step": 1,
+              "text": {
+                "en": "Question 15: rate on the slider.",
+                "hu": "15. kérdés: értékeld a csúszkán."
+              }
+            },
+            {
+              "id": "q016",
+              "type": "numeric",
+              "required": false,
+              "integer": true,
+              "min": 0,
+              "max": 100,
+              "unit": "min",
+              "text": {
+                "en": "Question 16: enter a whole number.",
+                "hu": "16. kérdés: adj meg egy egész számot."
+              }
+            },
+            {
+              "id": "q017",
+              "type": "dropdown",
+              "required": true,
+              "options": [
+                {
+                  "code": "low",
+                  "text": {
+                    "en": "Low",
+                    "hu": "Alacsony"
+                  }
+                },
+                {
+                  "code": "medium",
+                  "text": {
+                    "en": "Medium",
+                    "hu": "Közepes"
+                  }
+                },
+                {
+                  "code": "high",
+                  "text": {
+                    "en": "High",
+                    "hu": "Magas"
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 17: choose a level.",
+                "hu": "17. kérdés: válassz szintet."
+              }
+            },
+            {
+              "id": "q018",
+              "type": "vas",
+              "required": true,
+              "length_mm": 100,
+              "anchors": [
+                {
+                  "en": "Not at all",
+                  "hu": "Egyáltalán nem"
+                },
+                {
+                  "en": "Extremely",
+                  "hu": "Rendkívül"
+                }
+              ],
+              "text": {
+                "en": "Question 18: mark your level.",
+                "hu": "18. kérdés: jelöld meg a szinted."
+              }
+            },
+            {
+              "id": "q019",
+              "type": "semantic_differential",
+              "required": true,
+              "left": {
+                "en": "Calm",
+                "hu": "Nyugodt"
+              },
+              "right": {
+                "en": "Tense",
+                "hu": "Feszült"
+              },
+              "points": 7,
+              "text": {
+                "en": "Question 19: how do you feel?",
+                "hu": "19. kérdés: hogy érzed magad?"
+              }
+            },
+            {
+              "id": "q020",
+              "type": "matrix",
+              "scale": "agree5",
+              "required": true,
+              "statements": [
+                {
+                  "id": "q020_first",
+                  "text": {
+                    "en": "Matrix 20, first statement.",
+                    "hu": "20. mátrix, első állítás."
+                  }
+                },
+                {
+                  "id": "q020_second",
+                  "text": {
+                    "en": "Matrix 20, second statement.",
+                    "hu": "20. mátrix, második állítás."
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 20: rate each statement.",
+                "hu": "20. kérdés: értékeld az állításokat."
+              }
+            }
+          ]
+        },
+        {
+          "id": "page_03",
+          "items": [
+            {
+              "id": "q021",
+              "type": "text_short",
+              "required": false,
+              "max_length": 120,
+              "text": {
+                "en": "Question 21: explain briefly.",
+                "hu": "21. kérdés: röviden fejtsd ki."
+              }
+            },
+            {
+              "id": "q022",
+              "type": "likert",
+              "scale": "agree5",
+              "required": true,
+              "text": {
+                "en": "Statement 22 describes me well.",
+                "hu": "A(z) 22. állítás jól leír engem."
+              }
+            },
+            {
+              "id": "q023",
+              "type": "single_choice",
+              "required": true,
+              "options": [
+                {
+                  "code": "a",
+                  "text": {
+                    "en": "Option A",
+                    "hu": "A opció"
+                  }
+                },
+                {
+                  "code": "b",
+                  "text": {
+                    "en": "Option B",
+                    "hu": "B opció"
+                  }
+                },
+                {
+                  "code": "c",
+                  "text": {
+                    "en": "Option C",
+                    "hu": "C opció"
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 23: pick one option.",
+                "hu": "23. kérdés: válassz egy opciót."
+              }
+            },
+            {
+              "id": "q024",
+              "type": "multi_choice",
+              "required": false,
+              "min_select": 0,
+              "max_select": 2,
+              "options": [
+                {
+                  "code": "a",
+                  "text": {
+                    "en": "Option A",
+                    "hu": "A opció"
+                  }
+                },
+                {
+                  "code": "b",
+                  "text": {
+                    "en": "Option B",
+                    "hu": "B opció"
+                  }
+                },
+                {
+                  "code": "c",
+                  "text": {
+                    "en": "Option C",
+                    "hu": "C opció"
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 24: pick up to two options.",
+                "hu": "24. kérdés: válassz legfeljebb kettőt."
+              }
+            },
+            {
+              "id": "q025",
+              "type": "slider",
+              "required": true,
+              "min": 0,
+              "max": 10,
+              "step": 1,
+              "text": {
+                "en": "Question 25: rate on the slider.",
+                "hu": "25. kérdés: értékeld a csúszkán."
+              }
+            },
+            {
+              "id": "q026",
+              "type": "numeric",
+              "required": false,
+              "integer": true,
+              "min": 0,
+              "max": 100,
+              "unit": "min",
+              "text": {
+                "en": "Question 26: enter a whole number.",
+                "hu": "26. kérdés: adj meg egy egész számot."
+              }
+            },
+            {
+              "id": "q027",
+              "type": "dropdown",
+              "required": true,
+              "options": [
+                {
+                  "code": "low",
+                  "text": {
+                    "en": "Low",
+                    "hu": "Alacsony"
+                  }
+                },
+                {
+                  "code": "medium",
+                  "text": {
+                    "en": "Medium",
+                    "hu": "Közepes"
+                  }
+                },
+                {
+                  "code": "high",
+                  "text": {
+                    "en": "High",
+                    "hu": "Magas"
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 27: choose a level.",
+                "hu": "27. kérdés: válassz szintet."
+              }
+            },
+            {
+              "id": "q028",
+              "type": "vas",
+              "required": true,
+              "length_mm": 100,
+              "anchors": [
+                {
+                  "en": "Not at all",
+                  "hu": "Egyáltalán nem"
+                },
+                {
+                  "en": "Extremely",
+                  "hu": "Rendkívül"
+                }
+              ],
+              "text": {
+                "en": "Question 28: mark your level.",
+                "hu": "28. kérdés: jelöld meg a szinted."
+              }
+            },
+            {
+              "id": "q029",
+              "type": "semantic_differential",
+              "required": true,
+              "left": {
+                "en": "Calm",
+                "hu": "Nyugodt"
+              },
+              "right": {
+                "en": "Tense",
+                "hu": "Feszült"
+              },
+              "points": 7,
+              "text": {
+                "en": "Question 29: how do you feel?",
+                "hu": "29. kérdés: hogy érzed magad?"
+              }
+            },
+            {
+              "id": "q030",
+              "type": "matrix",
+              "scale": "agree5",
+              "required": true,
+              "statements": [
+                {
+                  "id": "q030_first",
+                  "text": {
+                    "en": "Matrix 30, first statement.",
+                    "hu": "30. mátrix, első állítás."
+                  }
+                },
+                {
+                  "id": "q030_second",
+                  "text": {
+                    "en": "Matrix 30, second statement.",
+                    "hu": "30. mátrix, második állítás."
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 30: rate each statement.",
+                "hu": "30. kérdés: értékeld az állításokat."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sized_60",
+      "name": {
+        "en": "60-item questionnaire",
+        "hu": "60 tételes kérdőív"
+      },
+      "version": "1.0",
+      "languages": ["en", "hu"],
+      "scales": {
+        "agree5": {
+          "values": [1, 2, 3, 4, 5],
+          "labels": {
+            "en": [
+              "Strongly disagree",
+              "Disagree",
+              "Neutral",
+              "Agree",
+              "Strongly agree"
+            ],
+            "hu": [
+              "Egyáltalán nem értek egyet",
+              "Nem értek egyet",
+              "Semleges",
+              "Egyetértek",
+              "Teljesen egyetértek"
+            ]
+          }
+        }
+      },
+      "pages": [
+        {
+          "id": "page_01",
+          "items": [
+            {
+              "id": "q001",
+              "type": "info",
+              "min_display_s": 2,
+              "text": {
+                "en": "Please read each question carefully before answering.",
+                "hu": "Kérjük, válaszadás előtt olvasd el figyelmesen a kérdéseket."
+              }
+            },
+            {
+              "id": "q002",
+              "type": "likert",
+              "scale": "agree5",
+              "required": true,
+              "text": {
+                "en": "Statement 2 describes me well.",
+                "hu": "A(z) 2. állítás jól leír engem."
+              }
+            },
+            {
+              "id": "q003",
+              "type": "single_choice",
+              "required": true,
+              "options": [
+                {
+                  "code": "a",
+                  "text": {
+                    "en": "Option A",
+                    "hu": "A opció"
+                  }
+                },
+                {
+                  "code": "b",
+                  "text": {
+                    "en": "Option B",
+                    "hu": "B opció"
+                  }
+                },
+                {
+                  "code": "c",
+                  "text": {
+                    "en": "Option C",
+                    "hu": "C opció"
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 3: pick one option.",
+                "hu": "3. kérdés: válassz egy opciót."
+              }
+            },
+            {
+              "id": "q004",
+              "type": "multi_choice",
+              "required": false,
+              "min_select": 0,
+              "max_select": 2,
+              "options": [
+                {
+                  "code": "a",
+                  "text": {
+                    "en": "Option A",
+                    "hu": "A opció"
+                  }
+                },
+                {
+                  "code": "b",
+                  "text": {
+                    "en": "Option B",
+                    "hu": "B opció"
+                  }
+                },
+                {
+                  "code": "c",
+                  "text": {
+                    "en": "Option C",
+                    "hu": "C opció"
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 4: pick up to two options.",
+                "hu": "4. kérdés: válassz legfeljebb kettőt."
+              }
+            },
+            {
+              "id": "q005",
+              "type": "slider",
+              "required": true,
+              "min": 0,
+              "max": 10,
+              "step": 1,
+              "text": {
+                "en": "Question 5: rate on the slider.",
+                "hu": "5. kérdés: értékeld a csúszkán."
+              }
+            },
+            {
+              "id": "q006",
+              "type": "numeric",
+              "required": false,
+              "integer": true,
+              "min": 0,
+              "max": 100,
+              "unit": "min",
+              "text": {
+                "en": "Question 6: enter a whole number.",
+                "hu": "6. kérdés: adj meg egy egész számot."
+              }
+            },
+            {
+              "id": "q007",
+              "type": "dropdown",
+              "required": true,
+              "options": [
+                {
+                  "code": "low",
+                  "text": {
+                    "en": "Low",
+                    "hu": "Alacsony"
+                  }
+                },
+                {
+                  "code": "medium",
+                  "text": {
+                    "en": "Medium",
+                    "hu": "Közepes"
+                  }
+                },
+                {
+                  "code": "high",
+                  "text": {
+                    "en": "High",
+                    "hu": "Magas"
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 7: choose a level.",
+                "hu": "7. kérdés: válassz szintet."
+              }
+            },
+            {
+              "id": "q008",
+              "type": "vas",
+              "required": true,
+              "length_mm": 100,
+              "anchors": [
+                {
+                  "en": "Not at all",
+                  "hu": "Egyáltalán nem"
+                },
+                {
+                  "en": "Extremely",
+                  "hu": "Rendkívül"
+                }
+              ],
+              "text": {
+                "en": "Question 8: mark your level.",
+                "hu": "8. kérdés: jelöld meg a szinted."
+              }
+            },
+            {
+              "id": "q009",
+              "type": "semantic_differential",
+              "required": true,
+              "left": {
+                "en": "Calm",
+                "hu": "Nyugodt"
+              },
+              "right": {
+                "en": "Tense",
+                "hu": "Feszült"
+              },
+              "points": 7,
+              "text": {
+                "en": "Question 9: how do you feel?",
+                "hu": "9. kérdés: hogy érzed magad?"
+              }
+            },
+            {
+              "id": "q010",
+              "type": "matrix",
+              "scale": "agree5",
+              "required": true,
+              "statements": [
+                {
+                  "id": "q010_first",
+                  "text": {
+                    "en": "Matrix 10, first statement.",
+                    "hu": "10. mátrix, első állítás."
+                  }
+                },
+                {
+                  "id": "q010_second",
+                  "text": {
+                    "en": "Matrix 10, second statement.",
+                    "hu": "10. mátrix, második állítás."
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 10: rate each statement.",
+                "hu": "10. kérdés: értékeld az állításokat."
+              }
+            }
+          ]
+        },
+        {
+          "id": "page_02",
+          "items": [
+            {
+              "id": "q011",
+              "type": "text_short",
+              "required": false,
+              "max_length": 120,
+              "text": {
+                "en": "Question 11: explain briefly.",
+                "hu": "11. kérdés: röviden fejtsd ki."
+              }
+            },
+            {
+              "id": "q012",
+              "type": "likert",
+              "scale": "agree5",
+              "required": true,
+              "text": {
+                "en": "Statement 12 describes me well.",
+                "hu": "A(z) 12. állítás jól leír engem."
+              }
+            },
+            {
+              "id": "q013",
+              "type": "single_choice",
+              "required": true,
+              "options": [
+                {
+                  "code": "a",
+                  "text": {
+                    "en": "Option A",
+                    "hu": "A opció"
+                  }
+                },
+                {
+                  "code": "b",
+                  "text": {
+                    "en": "Option B",
+                    "hu": "B opció"
+                  }
+                },
+                {
+                  "code": "c",
+                  "text": {
+                    "en": "Option C",
+                    "hu": "C opció"
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 13: pick one option.",
+                "hu": "13. kérdés: válassz egy opciót."
+              }
+            },
+            {
+              "id": "q014",
+              "type": "multi_choice",
+              "required": false,
+              "min_select": 0,
+              "max_select": 2,
+              "options": [
+                {
+                  "code": "a",
+                  "text": {
+                    "en": "Option A",
+                    "hu": "A opció"
+                  }
+                },
+                {
+                  "code": "b",
+                  "text": {
+                    "en": "Option B",
+                    "hu": "B opció"
+                  }
+                },
+                {
+                  "code": "c",
+                  "text": {
+                    "en": "Option C",
+                    "hu": "C opció"
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 14: pick up to two options.",
+                "hu": "14. kérdés: válassz legfeljebb kettőt."
+              }
+            },
+            {
+              "id": "q015",
+              "type": "slider",
+              "required": true,
+              "min": 0,
+              "max": 10,
+              "step": 1,
+              "text": {
+                "en": "Question 15: rate on the slider.",
+                "hu": "15. kérdés: értékeld a csúszkán."
+              }
+            },
+            {
+              "id": "q016",
+              "type": "numeric",
+              "required": false,
+              "integer": true,
+              "min": 0,
+              "max": 100,
+              "unit": "min",
+              "text": {
+                "en": "Question 16: enter a whole number.",
+                "hu": "16. kérdés: adj meg egy egész számot."
+              }
+            },
+            {
+              "id": "q017",
+              "type": "dropdown",
+              "required": true,
+              "options": [
+                {
+                  "code": "low",
+                  "text": {
+                    "en": "Low",
+                    "hu": "Alacsony"
+                  }
+                },
+                {
+                  "code": "medium",
+                  "text": {
+                    "en": "Medium",
+                    "hu": "Közepes"
+                  }
+                },
+                {
+                  "code": "high",
+                  "text": {
+                    "en": "High",
+                    "hu": "Magas"
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 17: choose a level.",
+                "hu": "17. kérdés: válassz szintet."
+              }
+            },
+            {
+              "id": "q018",
+              "type": "vas",
+              "required": true,
+              "length_mm": 100,
+              "anchors": [
+                {
+                  "en": "Not at all",
+                  "hu": "Egyáltalán nem"
+                },
+                {
+                  "en": "Extremely",
+                  "hu": "Rendkívül"
+                }
+              ],
+              "text": {
+                "en": "Question 18: mark your level.",
+                "hu": "18. kérdés: jelöld meg a szinted."
+              }
+            },
+            {
+              "id": "q019",
+              "type": "semantic_differential",
+              "required": true,
+              "left": {
+                "en": "Calm",
+                "hu": "Nyugodt"
+              },
+              "right": {
+                "en": "Tense",
+                "hu": "Feszült"
+              },
+              "points": 7,
+              "text": {
+                "en": "Question 19: how do you feel?",
+                "hu": "19. kérdés: hogy érzed magad?"
+              }
+            },
+            {
+              "id": "q020",
+              "type": "matrix",
+              "scale": "agree5",
+              "required": true,
+              "statements": [
+                {
+                  "id": "q020_first",
+                  "text": {
+                    "en": "Matrix 20, first statement.",
+                    "hu": "20. mátrix, első állítás."
+                  }
+                },
+                {
+                  "id": "q020_second",
+                  "text": {
+                    "en": "Matrix 20, second statement.",
+                    "hu": "20. mátrix, második állítás."
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 20: rate each statement.",
+                "hu": "20. kérdés: értékeld az állításokat."
+              }
+            }
+          ]
+        },
+        {
+          "id": "page_03",
+          "items": [
+            {
+              "id": "q021",
+              "type": "text_short",
+              "required": false,
+              "max_length": 120,
+              "text": {
+                "en": "Question 21: explain briefly.",
+                "hu": "21. kérdés: röviden fejtsd ki."
+              }
+            },
+            {
+              "id": "q022",
+              "type": "likert",
+              "scale": "agree5",
+              "required": true,
+              "text": {
+                "en": "Statement 22 describes me well.",
+                "hu": "A(z) 22. állítás jól leír engem."
+              }
+            },
+            {
+              "id": "q023",
+              "type": "single_choice",
+              "required": true,
+              "options": [
+                {
+                  "code": "a",
+                  "text": {
+                    "en": "Option A",
+                    "hu": "A opció"
+                  }
+                },
+                {
+                  "code": "b",
+                  "text": {
+                    "en": "Option B",
+                    "hu": "B opció"
+                  }
+                },
+                {
+                  "code": "c",
+                  "text": {
+                    "en": "Option C",
+                    "hu": "C opció"
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 23: pick one option.",
+                "hu": "23. kérdés: válassz egy opciót."
+              }
+            },
+            {
+              "id": "q024",
+              "type": "multi_choice",
+              "required": false,
+              "min_select": 0,
+              "max_select": 2,
+              "options": [
+                {
+                  "code": "a",
+                  "text": {
+                    "en": "Option A",
+                    "hu": "A opció"
+                  }
+                },
+                {
+                  "code": "b",
+                  "text": {
+                    "en": "Option B",
+                    "hu": "B opció"
+                  }
+                },
+                {
+                  "code": "c",
+                  "text": {
+                    "en": "Option C",
+                    "hu": "C opció"
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 24: pick up to two options.",
+                "hu": "24. kérdés: válassz legfeljebb kettőt."
+              }
+            },
+            {
+              "id": "q025",
+              "type": "slider",
+              "required": true,
+              "min": 0,
+              "max": 10,
+              "step": 1,
+              "text": {
+                "en": "Question 25: rate on the slider.",
+                "hu": "25. kérdés: értékeld a csúszkán."
+              }
+            },
+            {
+              "id": "q026",
+              "type": "numeric",
+              "required": false,
+              "integer": true,
+              "min": 0,
+              "max": 100,
+              "unit": "min",
+              "text": {
+                "en": "Question 26: enter a whole number.",
+                "hu": "26. kérdés: adj meg egy egész számot."
+              }
+            },
+            {
+              "id": "q027",
+              "type": "dropdown",
+              "required": true,
+              "options": [
+                {
+                  "code": "low",
+                  "text": {
+                    "en": "Low",
+                    "hu": "Alacsony"
+                  }
+                },
+                {
+                  "code": "medium",
+                  "text": {
+                    "en": "Medium",
+                    "hu": "Közepes"
+                  }
+                },
+                {
+                  "code": "high",
+                  "text": {
+                    "en": "High",
+                    "hu": "Magas"
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 27: choose a level.",
+                "hu": "27. kérdés: válassz szintet."
+              }
+            },
+            {
+              "id": "q028",
+              "type": "vas",
+              "required": true,
+              "length_mm": 100,
+              "anchors": [
+                {
+                  "en": "Not at all",
+                  "hu": "Egyáltalán nem"
+                },
+                {
+                  "en": "Extremely",
+                  "hu": "Rendkívül"
+                }
+              ],
+              "text": {
+                "en": "Question 28: mark your level.",
+                "hu": "28. kérdés: jelöld meg a szinted."
+              }
+            },
+            {
+              "id": "q029",
+              "type": "semantic_differential",
+              "required": true,
+              "left": {
+                "en": "Calm",
+                "hu": "Nyugodt"
+              },
+              "right": {
+                "en": "Tense",
+                "hu": "Feszült"
+              },
+              "points": 7,
+              "text": {
+                "en": "Question 29: how do you feel?",
+                "hu": "29. kérdés: hogy érzed magad?"
+              }
+            },
+            {
+              "id": "q030",
+              "type": "matrix",
+              "scale": "agree5",
+              "required": true,
+              "statements": [
+                {
+                  "id": "q030_first",
+                  "text": {
+                    "en": "Matrix 30, first statement.",
+                    "hu": "30. mátrix, első állítás."
+                  }
+                },
+                {
+                  "id": "q030_second",
+                  "text": {
+                    "en": "Matrix 30, second statement.",
+                    "hu": "30. mátrix, második állítás."
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 30: rate each statement.",
+                "hu": "30. kérdés: értékeld az állításokat."
+              }
+            }
+          ]
+        },
+        {
+          "id": "page_04",
+          "items": [
+            {
+              "id": "q031",
+              "type": "text_short",
+              "required": false,
+              "max_length": 120,
+              "text": {
+                "en": "Question 31: explain briefly.",
+                "hu": "31. kérdés: röviden fejtsd ki."
+              }
+            },
+            {
+              "id": "q032",
+              "type": "likert",
+              "scale": "agree5",
+              "required": true,
+              "text": {
+                "en": "Statement 32 describes me well.",
+                "hu": "A(z) 32. állítás jól leír engem."
+              }
+            },
+            {
+              "id": "q033",
+              "type": "single_choice",
+              "required": true,
+              "options": [
+                {
+                  "code": "a",
+                  "text": {
+                    "en": "Option A",
+                    "hu": "A opció"
+                  }
+                },
+                {
+                  "code": "b",
+                  "text": {
+                    "en": "Option B",
+                    "hu": "B opció"
+                  }
+                },
+                {
+                  "code": "c",
+                  "text": {
+                    "en": "Option C",
+                    "hu": "C opció"
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 33: pick one option.",
+                "hu": "33. kérdés: válassz egy opciót."
+              }
+            },
+            {
+              "id": "q034",
+              "type": "multi_choice",
+              "required": false,
+              "min_select": 0,
+              "max_select": 2,
+              "options": [
+                {
+                  "code": "a",
+                  "text": {
+                    "en": "Option A",
+                    "hu": "A opció"
+                  }
+                },
+                {
+                  "code": "b",
+                  "text": {
+                    "en": "Option B",
+                    "hu": "B opció"
+                  }
+                },
+                {
+                  "code": "c",
+                  "text": {
+                    "en": "Option C",
+                    "hu": "C opció"
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 34: pick up to two options.",
+                "hu": "34. kérdés: válassz legfeljebb kettőt."
+              }
+            },
+            {
+              "id": "q035",
+              "type": "slider",
+              "required": true,
+              "min": 0,
+              "max": 10,
+              "step": 1,
+              "text": {
+                "en": "Question 35: rate on the slider.",
+                "hu": "35. kérdés: értékeld a csúszkán."
+              }
+            },
+            {
+              "id": "q036",
+              "type": "numeric",
+              "required": false,
+              "integer": true,
+              "min": 0,
+              "max": 100,
+              "unit": "min",
+              "text": {
+                "en": "Question 36: enter a whole number.",
+                "hu": "36. kérdés: adj meg egy egész számot."
+              }
+            },
+            {
+              "id": "q037",
+              "type": "dropdown",
+              "required": true,
+              "options": [
+                {
+                  "code": "low",
+                  "text": {
+                    "en": "Low",
+                    "hu": "Alacsony"
+                  }
+                },
+                {
+                  "code": "medium",
+                  "text": {
+                    "en": "Medium",
+                    "hu": "Közepes"
+                  }
+                },
+                {
+                  "code": "high",
+                  "text": {
+                    "en": "High",
+                    "hu": "Magas"
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 37: choose a level.",
+                "hu": "37. kérdés: válassz szintet."
+              }
+            },
+            {
+              "id": "q038",
+              "type": "vas",
+              "required": true,
+              "length_mm": 100,
+              "anchors": [
+                {
+                  "en": "Not at all",
+                  "hu": "Egyáltalán nem"
+                },
+                {
+                  "en": "Extremely",
+                  "hu": "Rendkívül"
+                }
+              ],
+              "text": {
+                "en": "Question 38: mark your level.",
+                "hu": "38. kérdés: jelöld meg a szinted."
+              }
+            },
+            {
+              "id": "q039",
+              "type": "semantic_differential",
+              "required": true,
+              "left": {
+                "en": "Calm",
+                "hu": "Nyugodt"
+              },
+              "right": {
+                "en": "Tense",
+                "hu": "Feszült"
+              },
+              "points": 7,
+              "text": {
+                "en": "Question 39: how do you feel?",
+                "hu": "39. kérdés: hogy érzed magad?"
+              }
+            },
+            {
+              "id": "q040",
+              "type": "matrix",
+              "scale": "agree5",
+              "required": true,
+              "statements": [
+                {
+                  "id": "q040_first",
+                  "text": {
+                    "en": "Matrix 40, first statement.",
+                    "hu": "40. mátrix, első állítás."
+                  }
+                },
+                {
+                  "id": "q040_second",
+                  "text": {
+                    "en": "Matrix 40, second statement.",
+                    "hu": "40. mátrix, második állítás."
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 40: rate each statement.",
+                "hu": "40. kérdés: értékeld az állításokat."
+              }
+            }
+          ]
+        },
+        {
+          "id": "page_05",
+          "items": [
+            {
+              "id": "q041",
+              "type": "text_short",
+              "required": false,
+              "max_length": 120,
+              "text": {
+                "en": "Question 41: explain briefly.",
+                "hu": "41. kérdés: röviden fejtsd ki."
+              }
+            },
+            {
+              "id": "q042",
+              "type": "likert",
+              "scale": "agree5",
+              "required": true,
+              "text": {
+                "en": "Statement 42 describes me well.",
+                "hu": "A(z) 42. állítás jól leír engem."
+              }
+            },
+            {
+              "id": "q043",
+              "type": "single_choice",
+              "required": true,
+              "options": [
+                {
+                  "code": "a",
+                  "text": {
+                    "en": "Option A",
+                    "hu": "A opció"
+                  }
+                },
+                {
+                  "code": "b",
+                  "text": {
+                    "en": "Option B",
+                    "hu": "B opció"
+                  }
+                },
+                {
+                  "code": "c",
+                  "text": {
+                    "en": "Option C",
+                    "hu": "C opció"
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 43: pick one option.",
+                "hu": "43. kérdés: válassz egy opciót."
+              }
+            },
+            {
+              "id": "q044",
+              "type": "multi_choice",
+              "required": false,
+              "min_select": 0,
+              "max_select": 2,
+              "options": [
+                {
+                  "code": "a",
+                  "text": {
+                    "en": "Option A",
+                    "hu": "A opció"
+                  }
+                },
+                {
+                  "code": "b",
+                  "text": {
+                    "en": "Option B",
+                    "hu": "B opció"
+                  }
+                },
+                {
+                  "code": "c",
+                  "text": {
+                    "en": "Option C",
+                    "hu": "C opció"
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 44: pick up to two options.",
+                "hu": "44. kérdés: válassz legfeljebb kettőt."
+              }
+            },
+            {
+              "id": "q045",
+              "type": "slider",
+              "required": true,
+              "min": 0,
+              "max": 10,
+              "step": 1,
+              "text": {
+                "en": "Question 45: rate on the slider.",
+                "hu": "45. kérdés: értékeld a csúszkán."
+              }
+            },
+            {
+              "id": "q046",
+              "type": "numeric",
+              "required": false,
+              "integer": true,
+              "min": 0,
+              "max": 100,
+              "unit": "min",
+              "text": {
+                "en": "Question 46: enter a whole number.",
+                "hu": "46. kérdés: adj meg egy egész számot."
+              }
+            },
+            {
+              "id": "q047",
+              "type": "dropdown",
+              "required": true,
+              "options": [
+                {
+                  "code": "low",
+                  "text": {
+                    "en": "Low",
+                    "hu": "Alacsony"
+                  }
+                },
+                {
+                  "code": "medium",
+                  "text": {
+                    "en": "Medium",
+                    "hu": "Közepes"
+                  }
+                },
+                {
+                  "code": "high",
+                  "text": {
+                    "en": "High",
+                    "hu": "Magas"
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 47: choose a level.",
+                "hu": "47. kérdés: válassz szintet."
+              }
+            },
+            {
+              "id": "q048",
+              "type": "vas",
+              "required": true,
+              "length_mm": 100,
+              "anchors": [
+                {
+                  "en": "Not at all",
+                  "hu": "Egyáltalán nem"
+                },
+                {
+                  "en": "Extremely",
+                  "hu": "Rendkívül"
+                }
+              ],
+              "text": {
+                "en": "Question 48: mark your level.",
+                "hu": "48. kérdés: jelöld meg a szinted."
+              }
+            },
+            {
+              "id": "q049",
+              "type": "semantic_differential",
+              "required": true,
+              "left": {
+                "en": "Calm",
+                "hu": "Nyugodt"
+              },
+              "right": {
+                "en": "Tense",
+                "hu": "Feszült"
+              },
+              "points": 7,
+              "text": {
+                "en": "Question 49: how do you feel?",
+                "hu": "49. kérdés: hogy érzed magad?"
+              }
+            },
+            {
+              "id": "q050",
+              "type": "matrix",
+              "scale": "agree5",
+              "required": true,
+              "statements": [
+                {
+                  "id": "q050_first",
+                  "text": {
+                    "en": "Matrix 50, first statement.",
+                    "hu": "50. mátrix, első állítás."
+                  }
+                },
+                {
+                  "id": "q050_second",
+                  "text": {
+                    "en": "Matrix 50, second statement.",
+                    "hu": "50. mátrix, második állítás."
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 50: rate each statement.",
+                "hu": "50. kérdés: értékeld az állításokat."
+              }
+            }
+          ]
+        },
+        {
+          "id": "page_06",
+          "items": [
+            {
+              "id": "q051",
+              "type": "text_short",
+              "required": false,
+              "max_length": 120,
+              "text": {
+                "en": "Question 51: explain briefly.",
+                "hu": "51. kérdés: röviden fejtsd ki."
+              }
+            },
+            {
+              "id": "q052",
+              "type": "likert",
+              "scale": "agree5",
+              "required": true,
+              "text": {
+                "en": "Statement 52 describes me well.",
+                "hu": "A(z) 52. állítás jól leír engem."
+              }
+            },
+            {
+              "id": "q053",
+              "type": "single_choice",
+              "required": true,
+              "options": [
+                {
+                  "code": "a",
+                  "text": {
+                    "en": "Option A",
+                    "hu": "A opció"
+                  }
+                },
+                {
+                  "code": "b",
+                  "text": {
+                    "en": "Option B",
+                    "hu": "B opció"
+                  }
+                },
+                {
+                  "code": "c",
+                  "text": {
+                    "en": "Option C",
+                    "hu": "C opció"
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 53: pick one option.",
+                "hu": "53. kérdés: válassz egy opciót."
+              }
+            },
+            {
+              "id": "q054",
+              "type": "multi_choice",
+              "required": false,
+              "min_select": 0,
+              "max_select": 2,
+              "options": [
+                {
+                  "code": "a",
+                  "text": {
+                    "en": "Option A",
+                    "hu": "A opció"
+                  }
+                },
+                {
+                  "code": "b",
+                  "text": {
+                    "en": "Option B",
+                    "hu": "B opció"
+                  }
+                },
+                {
+                  "code": "c",
+                  "text": {
+                    "en": "Option C",
+                    "hu": "C opció"
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 54: pick up to two options.",
+                "hu": "54. kérdés: válassz legfeljebb kettőt."
+              }
+            },
+            {
+              "id": "q055",
+              "type": "slider",
+              "required": true,
+              "min": 0,
+              "max": 10,
+              "step": 1,
+              "text": {
+                "en": "Question 55: rate on the slider.",
+                "hu": "55. kérdés: értékeld a csúszkán."
+              }
+            },
+            {
+              "id": "q056",
+              "type": "numeric",
+              "required": false,
+              "integer": true,
+              "min": 0,
+              "max": 100,
+              "unit": "min",
+              "text": {
+                "en": "Question 56: enter a whole number.",
+                "hu": "56. kérdés: adj meg egy egész számot."
+              }
+            },
+            {
+              "id": "q057",
+              "type": "dropdown",
+              "required": true,
+              "options": [
+                {
+                  "code": "low",
+                  "text": {
+                    "en": "Low",
+                    "hu": "Alacsony"
+                  }
+                },
+                {
+                  "code": "medium",
+                  "text": {
+                    "en": "Medium",
+                    "hu": "Közepes"
+                  }
+                },
+                {
+                  "code": "high",
+                  "text": {
+                    "en": "High",
+                    "hu": "Magas"
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 57: choose a level.",
+                "hu": "57. kérdés: válassz szintet."
+              }
+            },
+            {
+              "id": "q058",
+              "type": "vas",
+              "required": true,
+              "length_mm": 100,
+              "anchors": [
+                {
+                  "en": "Not at all",
+                  "hu": "Egyáltalán nem"
+                },
+                {
+                  "en": "Extremely",
+                  "hu": "Rendkívül"
+                }
+              ],
+              "text": {
+                "en": "Question 58: mark your level.",
+                "hu": "58. kérdés: jelöld meg a szinted."
+              }
+            },
+            {
+              "id": "q059",
+              "type": "semantic_differential",
+              "required": true,
+              "left": {
+                "en": "Calm",
+                "hu": "Nyugodt"
+              },
+              "right": {
+                "en": "Tense",
+                "hu": "Feszült"
+              },
+              "points": 7,
+              "text": {
+                "en": "Question 59: how do you feel?",
+                "hu": "59. kérdés: hogy érzed magad?"
+              }
+            },
+            {
+              "id": "q060",
+              "type": "matrix",
+              "scale": "agree5",
+              "required": true,
+              "statements": [
+                {
+                  "id": "q060_first",
+                  "text": {
+                    "en": "Matrix 60, first statement.",
+                    "hu": "60. mátrix, első állítás."
+                  }
+                },
+                {
+                  "id": "q060_second",
+                  "text": {
+                    "en": "Matrix 60, second statement.",
+                    "hu": "60. mátrix, második állítás."
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 60: rate each statement.",
+                "hu": "60. kérdés: értékeld az állításokat."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sized_100",
+      "name": {
+        "en": "100-item questionnaire",
+        "hu": "100 tételes kérdőív"
+      },
+      "version": "1.0",
+      "languages": ["en", "hu"],
+      "scales": {
+        "agree5": {
+          "values": [1, 2, 3, 4, 5],
+          "labels": {
+            "en": [
+              "Strongly disagree",
+              "Disagree",
+              "Neutral",
+              "Agree",
+              "Strongly agree"
+            ],
+            "hu": [
+              "Egyáltalán nem értek egyet",
+              "Nem értek egyet",
+              "Semleges",
+              "Egyetértek",
+              "Teljesen egyetértek"
+            ]
+          }
+        }
+      },
+      "pages": [
+        {
+          "id": "page_01",
+          "items": [
+            {
+              "id": "q001",
+              "type": "info",
+              "min_display_s": 2,
+              "text": {
+                "en": "Please read each question carefully before answering.",
+                "hu": "Kérjük, válaszadás előtt olvasd el figyelmesen a kérdéseket."
+              }
+            },
+            {
+              "id": "q002",
+              "type": "likert",
+              "scale": "agree5",
+              "required": true,
+              "text": {
+                "en": "Statement 2 describes me well.",
+                "hu": "A(z) 2. állítás jól leír engem."
+              }
+            },
+            {
+              "id": "q003",
+              "type": "single_choice",
+              "required": true,
+              "options": [
+                {
+                  "code": "a",
+                  "text": {
+                    "en": "Option A",
+                    "hu": "A opció"
+                  }
+                },
+                {
+                  "code": "b",
+                  "text": {
+                    "en": "Option B",
+                    "hu": "B opció"
+                  }
+                },
+                {
+                  "code": "c",
+                  "text": {
+                    "en": "Option C",
+                    "hu": "C opció"
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 3: pick one option.",
+                "hu": "3. kérdés: válassz egy opciót."
+              }
+            },
+            {
+              "id": "q004",
+              "type": "multi_choice",
+              "required": false,
+              "min_select": 0,
+              "max_select": 2,
+              "options": [
+                {
+                  "code": "a",
+                  "text": {
+                    "en": "Option A",
+                    "hu": "A opció"
+                  }
+                },
+                {
+                  "code": "b",
+                  "text": {
+                    "en": "Option B",
+                    "hu": "B opció"
+                  }
+                },
+                {
+                  "code": "c",
+                  "text": {
+                    "en": "Option C",
+                    "hu": "C opció"
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 4: pick up to two options.",
+                "hu": "4. kérdés: válassz legfeljebb kettőt."
+              }
+            },
+            {
+              "id": "q005",
+              "type": "slider",
+              "required": true,
+              "min": 0,
+              "max": 10,
+              "step": 1,
+              "text": {
+                "en": "Question 5: rate on the slider.",
+                "hu": "5. kérdés: értékeld a csúszkán."
+              }
+            },
+            {
+              "id": "q006",
+              "type": "numeric",
+              "required": false,
+              "integer": true,
+              "min": 0,
+              "max": 100,
+              "unit": "min",
+              "text": {
+                "en": "Question 6: enter a whole number.",
+                "hu": "6. kérdés: adj meg egy egész számot."
+              }
+            },
+            {
+              "id": "q007",
+              "type": "dropdown",
+              "required": true,
+              "options": [
+                {
+                  "code": "low",
+                  "text": {
+                    "en": "Low",
+                    "hu": "Alacsony"
+                  }
+                },
+                {
+                  "code": "medium",
+                  "text": {
+                    "en": "Medium",
+                    "hu": "Közepes"
+                  }
+                },
+                {
+                  "code": "high",
+                  "text": {
+                    "en": "High",
+                    "hu": "Magas"
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 7: choose a level.",
+                "hu": "7. kérdés: válassz szintet."
+              }
+            },
+            {
+              "id": "q008",
+              "type": "vas",
+              "required": true,
+              "length_mm": 100,
+              "anchors": [
+                {
+                  "en": "Not at all",
+                  "hu": "Egyáltalán nem"
+                },
+                {
+                  "en": "Extremely",
+                  "hu": "Rendkívül"
+                }
+              ],
+              "text": {
+                "en": "Question 8: mark your level.",
+                "hu": "8. kérdés: jelöld meg a szinted."
+              }
+            },
+            {
+              "id": "q009",
+              "type": "semantic_differential",
+              "required": true,
+              "left": {
+                "en": "Calm",
+                "hu": "Nyugodt"
+              },
+              "right": {
+                "en": "Tense",
+                "hu": "Feszült"
+              },
+              "points": 7,
+              "text": {
+                "en": "Question 9: how do you feel?",
+                "hu": "9. kérdés: hogy érzed magad?"
+              }
+            },
+            {
+              "id": "q010",
+              "type": "matrix",
+              "scale": "agree5",
+              "required": true,
+              "statements": [
+                {
+                  "id": "q010_first",
+                  "text": {
+                    "en": "Matrix 10, first statement.",
+                    "hu": "10. mátrix, első állítás."
+                  }
+                },
+                {
+                  "id": "q010_second",
+                  "text": {
+                    "en": "Matrix 10, second statement.",
+                    "hu": "10. mátrix, második állítás."
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 10: rate each statement.",
+                "hu": "10. kérdés: értékeld az állításokat."
+              }
+            }
+          ]
+        },
+        {
+          "id": "page_02",
+          "items": [
+            {
+              "id": "q011",
+              "type": "text_short",
+              "required": false,
+              "max_length": 120,
+              "text": {
+                "en": "Question 11: explain briefly.",
+                "hu": "11. kérdés: röviden fejtsd ki."
+              }
+            },
+            {
+              "id": "q012",
+              "type": "likert",
+              "scale": "agree5",
+              "required": true,
+              "text": {
+                "en": "Statement 12 describes me well.",
+                "hu": "A(z) 12. állítás jól leír engem."
+              }
+            },
+            {
+              "id": "q013",
+              "type": "single_choice",
+              "required": true,
+              "options": [
+                {
+                  "code": "a",
+                  "text": {
+                    "en": "Option A",
+                    "hu": "A opció"
+                  }
+                },
+                {
+                  "code": "b",
+                  "text": {
+                    "en": "Option B",
+                    "hu": "B opció"
+                  }
+                },
+                {
+                  "code": "c",
+                  "text": {
+                    "en": "Option C",
+                    "hu": "C opció"
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 13: pick one option.",
+                "hu": "13. kérdés: válassz egy opciót."
+              }
+            },
+            {
+              "id": "q014",
+              "type": "multi_choice",
+              "required": false,
+              "min_select": 0,
+              "max_select": 2,
+              "options": [
+                {
+                  "code": "a",
+                  "text": {
+                    "en": "Option A",
+                    "hu": "A opció"
+                  }
+                },
+                {
+                  "code": "b",
+                  "text": {
+                    "en": "Option B",
+                    "hu": "B opció"
+                  }
+                },
+                {
+                  "code": "c",
+                  "text": {
+                    "en": "Option C",
+                    "hu": "C opció"
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 14: pick up to two options.",
+                "hu": "14. kérdés: válassz legfeljebb kettőt."
+              }
+            },
+            {
+              "id": "q015",
+              "type": "slider",
+              "required": true,
+              "min": 0,
+              "max": 10,
+              "step": 1,
+              "text": {
+                "en": "Question 15: rate on the slider.",
+                "hu": "15. kérdés: értékeld a csúszkán."
+              }
+            },
+            {
+              "id": "q016",
+              "type": "numeric",
+              "required": false,
+              "integer": true,
+              "min": 0,
+              "max": 100,
+              "unit": "min",
+              "text": {
+                "en": "Question 16: enter a whole number.",
+                "hu": "16. kérdés: adj meg egy egész számot."
+              }
+            },
+            {
+              "id": "q017",
+              "type": "dropdown",
+              "required": true,
+              "options": [
+                {
+                  "code": "low",
+                  "text": {
+                    "en": "Low",
+                    "hu": "Alacsony"
+                  }
+                },
+                {
+                  "code": "medium",
+                  "text": {
+                    "en": "Medium",
+                    "hu": "Közepes"
+                  }
+                },
+                {
+                  "code": "high",
+                  "text": {
+                    "en": "High",
+                    "hu": "Magas"
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 17: choose a level.",
+                "hu": "17. kérdés: válassz szintet."
+              }
+            },
+            {
+              "id": "q018",
+              "type": "vas",
+              "required": true,
+              "length_mm": 100,
+              "anchors": [
+                {
+                  "en": "Not at all",
+                  "hu": "Egyáltalán nem"
+                },
+                {
+                  "en": "Extremely",
+                  "hu": "Rendkívül"
+                }
+              ],
+              "text": {
+                "en": "Question 18: mark your level.",
+                "hu": "18. kérdés: jelöld meg a szinted."
+              }
+            },
+            {
+              "id": "q019",
+              "type": "semantic_differential",
+              "required": true,
+              "left": {
+                "en": "Calm",
+                "hu": "Nyugodt"
+              },
+              "right": {
+                "en": "Tense",
+                "hu": "Feszült"
+              },
+              "points": 7,
+              "text": {
+                "en": "Question 19: how do you feel?",
+                "hu": "19. kérdés: hogy érzed magad?"
+              }
+            },
+            {
+              "id": "q020",
+              "type": "matrix",
+              "scale": "agree5",
+              "required": true,
+              "statements": [
+                {
+                  "id": "q020_first",
+                  "text": {
+                    "en": "Matrix 20, first statement.",
+                    "hu": "20. mátrix, első állítás."
+                  }
+                },
+                {
+                  "id": "q020_second",
+                  "text": {
+                    "en": "Matrix 20, second statement.",
+                    "hu": "20. mátrix, második állítás."
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 20: rate each statement.",
+                "hu": "20. kérdés: értékeld az állításokat."
+              }
+            }
+          ]
+        },
+        {
+          "id": "page_03",
+          "items": [
+            {
+              "id": "q021",
+              "type": "text_short",
+              "required": false,
+              "max_length": 120,
+              "text": {
+                "en": "Question 21: explain briefly.",
+                "hu": "21. kérdés: röviden fejtsd ki."
+              }
+            },
+            {
+              "id": "q022",
+              "type": "likert",
+              "scale": "agree5",
+              "required": true,
+              "text": {
+                "en": "Statement 22 describes me well.",
+                "hu": "A(z) 22. állítás jól leír engem."
+              }
+            },
+            {
+              "id": "q023",
+              "type": "single_choice",
+              "required": true,
+              "options": [
+                {
+                  "code": "a",
+                  "text": {
+                    "en": "Option A",
+                    "hu": "A opció"
+                  }
+                },
+                {
+                  "code": "b",
+                  "text": {
+                    "en": "Option B",
+                    "hu": "B opció"
+                  }
+                },
+                {
+                  "code": "c",
+                  "text": {
+                    "en": "Option C",
+                    "hu": "C opció"
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 23: pick one option.",
+                "hu": "23. kérdés: válassz egy opciót."
+              }
+            },
+            {
+              "id": "q024",
+              "type": "multi_choice",
+              "required": false,
+              "min_select": 0,
+              "max_select": 2,
+              "options": [
+                {
+                  "code": "a",
+                  "text": {
+                    "en": "Option A",
+                    "hu": "A opció"
+                  }
+                },
+                {
+                  "code": "b",
+                  "text": {
+                    "en": "Option B",
+                    "hu": "B opció"
+                  }
+                },
+                {
+                  "code": "c",
+                  "text": {
+                    "en": "Option C",
+                    "hu": "C opció"
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 24: pick up to two options.",
+                "hu": "24. kérdés: válassz legfeljebb kettőt."
+              }
+            },
+            {
+              "id": "q025",
+              "type": "slider",
+              "required": true,
+              "min": 0,
+              "max": 10,
+              "step": 1,
+              "text": {
+                "en": "Question 25: rate on the slider.",
+                "hu": "25. kérdés: értékeld a csúszkán."
+              }
+            },
+            {
+              "id": "q026",
+              "type": "numeric",
+              "required": false,
+              "integer": true,
+              "min": 0,
+              "max": 100,
+              "unit": "min",
+              "text": {
+                "en": "Question 26: enter a whole number.",
+                "hu": "26. kérdés: adj meg egy egész számot."
+              }
+            },
+            {
+              "id": "q027",
+              "type": "dropdown",
+              "required": true,
+              "options": [
+                {
+                  "code": "low",
+                  "text": {
+                    "en": "Low",
+                    "hu": "Alacsony"
+                  }
+                },
+                {
+                  "code": "medium",
+                  "text": {
+                    "en": "Medium",
+                    "hu": "Közepes"
+                  }
+                },
+                {
+                  "code": "high",
+                  "text": {
+                    "en": "High",
+                    "hu": "Magas"
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 27: choose a level.",
+                "hu": "27. kérdés: válassz szintet."
+              }
+            },
+            {
+              "id": "q028",
+              "type": "vas",
+              "required": true,
+              "length_mm": 100,
+              "anchors": [
+                {
+                  "en": "Not at all",
+                  "hu": "Egyáltalán nem"
+                },
+                {
+                  "en": "Extremely",
+                  "hu": "Rendkívül"
+                }
+              ],
+              "text": {
+                "en": "Question 28: mark your level.",
+                "hu": "28. kérdés: jelöld meg a szinted."
+              }
+            },
+            {
+              "id": "q029",
+              "type": "semantic_differential",
+              "required": true,
+              "left": {
+                "en": "Calm",
+                "hu": "Nyugodt"
+              },
+              "right": {
+                "en": "Tense",
+                "hu": "Feszült"
+              },
+              "points": 7,
+              "text": {
+                "en": "Question 29: how do you feel?",
+                "hu": "29. kérdés: hogy érzed magad?"
+              }
+            },
+            {
+              "id": "q030",
+              "type": "matrix",
+              "scale": "agree5",
+              "required": true,
+              "statements": [
+                {
+                  "id": "q030_first",
+                  "text": {
+                    "en": "Matrix 30, first statement.",
+                    "hu": "30. mátrix, első állítás."
+                  }
+                },
+                {
+                  "id": "q030_second",
+                  "text": {
+                    "en": "Matrix 30, second statement.",
+                    "hu": "30. mátrix, második állítás."
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 30: rate each statement.",
+                "hu": "30. kérdés: értékeld az állításokat."
+              }
+            }
+          ]
+        },
+        {
+          "id": "page_04",
+          "items": [
+            {
+              "id": "q031",
+              "type": "text_short",
+              "required": false,
+              "max_length": 120,
+              "text": {
+                "en": "Question 31: explain briefly.",
+                "hu": "31. kérdés: röviden fejtsd ki."
+              }
+            },
+            {
+              "id": "q032",
+              "type": "likert",
+              "scale": "agree5",
+              "required": true,
+              "text": {
+                "en": "Statement 32 describes me well.",
+                "hu": "A(z) 32. állítás jól leír engem."
+              }
+            },
+            {
+              "id": "q033",
+              "type": "single_choice",
+              "required": true,
+              "options": [
+                {
+                  "code": "a",
+                  "text": {
+                    "en": "Option A",
+                    "hu": "A opció"
+                  }
+                },
+                {
+                  "code": "b",
+                  "text": {
+                    "en": "Option B",
+                    "hu": "B opció"
+                  }
+                },
+                {
+                  "code": "c",
+                  "text": {
+                    "en": "Option C",
+                    "hu": "C opció"
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 33: pick one option.",
+                "hu": "33. kérdés: válassz egy opciót."
+              }
+            },
+            {
+              "id": "q034",
+              "type": "multi_choice",
+              "required": false,
+              "min_select": 0,
+              "max_select": 2,
+              "options": [
+                {
+                  "code": "a",
+                  "text": {
+                    "en": "Option A",
+                    "hu": "A opció"
+                  }
+                },
+                {
+                  "code": "b",
+                  "text": {
+                    "en": "Option B",
+                    "hu": "B opció"
+                  }
+                },
+                {
+                  "code": "c",
+                  "text": {
+                    "en": "Option C",
+                    "hu": "C opció"
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 34: pick up to two options.",
+                "hu": "34. kérdés: válassz legfeljebb kettőt."
+              }
+            },
+            {
+              "id": "q035",
+              "type": "slider",
+              "required": true,
+              "min": 0,
+              "max": 10,
+              "step": 1,
+              "text": {
+                "en": "Question 35: rate on the slider.",
+                "hu": "35. kérdés: értékeld a csúszkán."
+              }
+            },
+            {
+              "id": "q036",
+              "type": "numeric",
+              "required": false,
+              "integer": true,
+              "min": 0,
+              "max": 100,
+              "unit": "min",
+              "text": {
+                "en": "Question 36: enter a whole number.",
+                "hu": "36. kérdés: adj meg egy egész számot."
+              }
+            },
+            {
+              "id": "q037",
+              "type": "dropdown",
+              "required": true,
+              "options": [
+                {
+                  "code": "low",
+                  "text": {
+                    "en": "Low",
+                    "hu": "Alacsony"
+                  }
+                },
+                {
+                  "code": "medium",
+                  "text": {
+                    "en": "Medium",
+                    "hu": "Közepes"
+                  }
+                },
+                {
+                  "code": "high",
+                  "text": {
+                    "en": "High",
+                    "hu": "Magas"
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 37: choose a level.",
+                "hu": "37. kérdés: válassz szintet."
+              }
+            },
+            {
+              "id": "q038",
+              "type": "vas",
+              "required": true,
+              "length_mm": 100,
+              "anchors": [
+                {
+                  "en": "Not at all",
+                  "hu": "Egyáltalán nem"
+                },
+                {
+                  "en": "Extremely",
+                  "hu": "Rendkívül"
+                }
+              ],
+              "text": {
+                "en": "Question 38: mark your level.",
+                "hu": "38. kérdés: jelöld meg a szinted."
+              }
+            },
+            {
+              "id": "q039",
+              "type": "semantic_differential",
+              "required": true,
+              "left": {
+                "en": "Calm",
+                "hu": "Nyugodt"
+              },
+              "right": {
+                "en": "Tense",
+                "hu": "Feszült"
+              },
+              "points": 7,
+              "text": {
+                "en": "Question 39: how do you feel?",
+                "hu": "39. kérdés: hogy érzed magad?"
+              }
+            },
+            {
+              "id": "q040",
+              "type": "matrix",
+              "scale": "agree5",
+              "required": true,
+              "statements": [
+                {
+                  "id": "q040_first",
+                  "text": {
+                    "en": "Matrix 40, first statement.",
+                    "hu": "40. mátrix, első állítás."
+                  }
+                },
+                {
+                  "id": "q040_second",
+                  "text": {
+                    "en": "Matrix 40, second statement.",
+                    "hu": "40. mátrix, második állítás."
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 40: rate each statement.",
+                "hu": "40. kérdés: értékeld az állításokat."
+              }
+            }
+          ]
+        },
+        {
+          "id": "page_05",
+          "items": [
+            {
+              "id": "q041",
+              "type": "text_short",
+              "required": false,
+              "max_length": 120,
+              "text": {
+                "en": "Question 41: explain briefly.",
+                "hu": "41. kérdés: röviden fejtsd ki."
+              }
+            },
+            {
+              "id": "q042",
+              "type": "likert",
+              "scale": "agree5",
+              "required": true,
+              "text": {
+                "en": "Statement 42 describes me well.",
+                "hu": "A(z) 42. állítás jól leír engem."
+              }
+            },
+            {
+              "id": "q043",
+              "type": "single_choice",
+              "required": true,
+              "options": [
+                {
+                  "code": "a",
+                  "text": {
+                    "en": "Option A",
+                    "hu": "A opció"
+                  }
+                },
+                {
+                  "code": "b",
+                  "text": {
+                    "en": "Option B",
+                    "hu": "B opció"
+                  }
+                },
+                {
+                  "code": "c",
+                  "text": {
+                    "en": "Option C",
+                    "hu": "C opció"
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 43: pick one option.",
+                "hu": "43. kérdés: válassz egy opciót."
+              }
+            },
+            {
+              "id": "q044",
+              "type": "multi_choice",
+              "required": false,
+              "min_select": 0,
+              "max_select": 2,
+              "options": [
+                {
+                  "code": "a",
+                  "text": {
+                    "en": "Option A",
+                    "hu": "A opció"
+                  }
+                },
+                {
+                  "code": "b",
+                  "text": {
+                    "en": "Option B",
+                    "hu": "B opció"
+                  }
+                },
+                {
+                  "code": "c",
+                  "text": {
+                    "en": "Option C",
+                    "hu": "C opció"
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 44: pick up to two options.",
+                "hu": "44. kérdés: válassz legfeljebb kettőt."
+              }
+            },
+            {
+              "id": "q045",
+              "type": "slider",
+              "required": true,
+              "min": 0,
+              "max": 10,
+              "step": 1,
+              "text": {
+                "en": "Question 45: rate on the slider.",
+                "hu": "45. kérdés: értékeld a csúszkán."
+              }
+            },
+            {
+              "id": "q046",
+              "type": "numeric",
+              "required": false,
+              "integer": true,
+              "min": 0,
+              "max": 100,
+              "unit": "min",
+              "text": {
+                "en": "Question 46: enter a whole number.",
+                "hu": "46. kérdés: adj meg egy egész számot."
+              }
+            },
+            {
+              "id": "q047",
+              "type": "dropdown",
+              "required": true,
+              "options": [
+                {
+                  "code": "low",
+                  "text": {
+                    "en": "Low",
+                    "hu": "Alacsony"
+                  }
+                },
+                {
+                  "code": "medium",
+                  "text": {
+                    "en": "Medium",
+                    "hu": "Közepes"
+                  }
+                },
+                {
+                  "code": "high",
+                  "text": {
+                    "en": "High",
+                    "hu": "Magas"
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 47: choose a level.",
+                "hu": "47. kérdés: válassz szintet."
+              }
+            },
+            {
+              "id": "q048",
+              "type": "vas",
+              "required": true,
+              "length_mm": 100,
+              "anchors": [
+                {
+                  "en": "Not at all",
+                  "hu": "Egyáltalán nem"
+                },
+                {
+                  "en": "Extremely",
+                  "hu": "Rendkívül"
+                }
+              ],
+              "text": {
+                "en": "Question 48: mark your level.",
+                "hu": "48. kérdés: jelöld meg a szinted."
+              }
+            },
+            {
+              "id": "q049",
+              "type": "semantic_differential",
+              "required": true,
+              "left": {
+                "en": "Calm",
+                "hu": "Nyugodt"
+              },
+              "right": {
+                "en": "Tense",
+                "hu": "Feszült"
+              },
+              "points": 7,
+              "text": {
+                "en": "Question 49: how do you feel?",
+                "hu": "49. kérdés: hogy érzed magad?"
+              }
+            },
+            {
+              "id": "q050",
+              "type": "matrix",
+              "scale": "agree5",
+              "required": true,
+              "statements": [
+                {
+                  "id": "q050_first",
+                  "text": {
+                    "en": "Matrix 50, first statement.",
+                    "hu": "50. mátrix, első állítás."
+                  }
+                },
+                {
+                  "id": "q050_second",
+                  "text": {
+                    "en": "Matrix 50, second statement.",
+                    "hu": "50. mátrix, második állítás."
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 50: rate each statement.",
+                "hu": "50. kérdés: értékeld az állításokat."
+              }
+            }
+          ]
+        },
+        {
+          "id": "page_06",
+          "items": [
+            {
+              "id": "q051",
+              "type": "text_short",
+              "required": false,
+              "max_length": 120,
+              "text": {
+                "en": "Question 51: explain briefly.",
+                "hu": "51. kérdés: röviden fejtsd ki."
+              }
+            },
+            {
+              "id": "q052",
+              "type": "likert",
+              "scale": "agree5",
+              "required": true,
+              "text": {
+                "en": "Statement 52 describes me well.",
+                "hu": "A(z) 52. állítás jól leír engem."
+              }
+            },
+            {
+              "id": "q053",
+              "type": "single_choice",
+              "required": true,
+              "options": [
+                {
+                  "code": "a",
+                  "text": {
+                    "en": "Option A",
+                    "hu": "A opció"
+                  }
+                },
+                {
+                  "code": "b",
+                  "text": {
+                    "en": "Option B",
+                    "hu": "B opció"
+                  }
+                },
+                {
+                  "code": "c",
+                  "text": {
+                    "en": "Option C",
+                    "hu": "C opció"
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 53: pick one option.",
+                "hu": "53. kérdés: válassz egy opciót."
+              }
+            },
+            {
+              "id": "q054",
+              "type": "multi_choice",
+              "required": false,
+              "min_select": 0,
+              "max_select": 2,
+              "options": [
+                {
+                  "code": "a",
+                  "text": {
+                    "en": "Option A",
+                    "hu": "A opció"
+                  }
+                },
+                {
+                  "code": "b",
+                  "text": {
+                    "en": "Option B",
+                    "hu": "B opció"
+                  }
+                },
+                {
+                  "code": "c",
+                  "text": {
+                    "en": "Option C",
+                    "hu": "C opció"
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 54: pick up to two options.",
+                "hu": "54. kérdés: válassz legfeljebb kettőt."
+              }
+            },
+            {
+              "id": "q055",
+              "type": "slider",
+              "required": true,
+              "min": 0,
+              "max": 10,
+              "step": 1,
+              "text": {
+                "en": "Question 55: rate on the slider.",
+                "hu": "55. kérdés: értékeld a csúszkán."
+              }
+            },
+            {
+              "id": "q056",
+              "type": "numeric",
+              "required": false,
+              "integer": true,
+              "min": 0,
+              "max": 100,
+              "unit": "min",
+              "text": {
+                "en": "Question 56: enter a whole number.",
+                "hu": "56. kérdés: adj meg egy egész számot."
+              }
+            },
+            {
+              "id": "q057",
+              "type": "dropdown",
+              "required": true,
+              "options": [
+                {
+                  "code": "low",
+                  "text": {
+                    "en": "Low",
+                    "hu": "Alacsony"
+                  }
+                },
+                {
+                  "code": "medium",
+                  "text": {
+                    "en": "Medium",
+                    "hu": "Közepes"
+                  }
+                },
+                {
+                  "code": "high",
+                  "text": {
+                    "en": "High",
+                    "hu": "Magas"
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 57: choose a level.",
+                "hu": "57. kérdés: válassz szintet."
+              }
+            },
+            {
+              "id": "q058",
+              "type": "vas",
+              "required": true,
+              "length_mm": 100,
+              "anchors": [
+                {
+                  "en": "Not at all",
+                  "hu": "Egyáltalán nem"
+                },
+                {
+                  "en": "Extremely",
+                  "hu": "Rendkívül"
+                }
+              ],
+              "text": {
+                "en": "Question 58: mark your level.",
+                "hu": "58. kérdés: jelöld meg a szinted."
+              }
+            },
+            {
+              "id": "q059",
+              "type": "semantic_differential",
+              "required": true,
+              "left": {
+                "en": "Calm",
+                "hu": "Nyugodt"
+              },
+              "right": {
+                "en": "Tense",
+                "hu": "Feszült"
+              },
+              "points": 7,
+              "text": {
+                "en": "Question 59: how do you feel?",
+                "hu": "59. kérdés: hogy érzed magad?"
+              }
+            },
+            {
+              "id": "q060",
+              "type": "matrix",
+              "scale": "agree5",
+              "required": true,
+              "statements": [
+                {
+                  "id": "q060_first",
+                  "text": {
+                    "en": "Matrix 60, first statement.",
+                    "hu": "60. mátrix, első állítás."
+                  }
+                },
+                {
+                  "id": "q060_second",
+                  "text": {
+                    "en": "Matrix 60, second statement.",
+                    "hu": "60. mátrix, második állítás."
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 60: rate each statement.",
+                "hu": "60. kérdés: értékeld az állításokat."
+              }
+            }
+          ]
+        },
+        {
+          "id": "page_07",
+          "items": [
+            {
+              "id": "q061",
+              "type": "text_short",
+              "required": false,
+              "max_length": 120,
+              "text": {
+                "en": "Question 61: explain briefly.",
+                "hu": "61. kérdés: röviden fejtsd ki."
+              }
+            },
+            {
+              "id": "q062",
+              "type": "likert",
+              "scale": "agree5",
+              "required": true,
+              "text": {
+                "en": "Statement 62 describes me well.",
+                "hu": "A(z) 62. állítás jól leír engem."
+              }
+            },
+            {
+              "id": "q063",
+              "type": "single_choice",
+              "required": true,
+              "options": [
+                {
+                  "code": "a",
+                  "text": {
+                    "en": "Option A",
+                    "hu": "A opció"
+                  }
+                },
+                {
+                  "code": "b",
+                  "text": {
+                    "en": "Option B",
+                    "hu": "B opció"
+                  }
+                },
+                {
+                  "code": "c",
+                  "text": {
+                    "en": "Option C",
+                    "hu": "C opció"
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 63: pick one option.",
+                "hu": "63. kérdés: válassz egy opciót."
+              }
+            },
+            {
+              "id": "q064",
+              "type": "multi_choice",
+              "required": false,
+              "min_select": 0,
+              "max_select": 2,
+              "options": [
+                {
+                  "code": "a",
+                  "text": {
+                    "en": "Option A",
+                    "hu": "A opció"
+                  }
+                },
+                {
+                  "code": "b",
+                  "text": {
+                    "en": "Option B",
+                    "hu": "B opció"
+                  }
+                },
+                {
+                  "code": "c",
+                  "text": {
+                    "en": "Option C",
+                    "hu": "C opció"
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 64: pick up to two options.",
+                "hu": "64. kérdés: válassz legfeljebb kettőt."
+              }
+            },
+            {
+              "id": "q065",
+              "type": "slider",
+              "required": true,
+              "min": 0,
+              "max": 10,
+              "step": 1,
+              "text": {
+                "en": "Question 65: rate on the slider.",
+                "hu": "65. kérdés: értékeld a csúszkán."
+              }
+            },
+            {
+              "id": "q066",
+              "type": "numeric",
+              "required": false,
+              "integer": true,
+              "min": 0,
+              "max": 100,
+              "unit": "min",
+              "text": {
+                "en": "Question 66: enter a whole number.",
+                "hu": "66. kérdés: adj meg egy egész számot."
+              }
+            },
+            {
+              "id": "q067",
+              "type": "dropdown",
+              "required": true,
+              "options": [
+                {
+                  "code": "low",
+                  "text": {
+                    "en": "Low",
+                    "hu": "Alacsony"
+                  }
+                },
+                {
+                  "code": "medium",
+                  "text": {
+                    "en": "Medium",
+                    "hu": "Közepes"
+                  }
+                },
+                {
+                  "code": "high",
+                  "text": {
+                    "en": "High",
+                    "hu": "Magas"
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 67: choose a level.",
+                "hu": "67. kérdés: válassz szintet."
+              }
+            },
+            {
+              "id": "q068",
+              "type": "vas",
+              "required": true,
+              "length_mm": 100,
+              "anchors": [
+                {
+                  "en": "Not at all",
+                  "hu": "Egyáltalán nem"
+                },
+                {
+                  "en": "Extremely",
+                  "hu": "Rendkívül"
+                }
+              ],
+              "text": {
+                "en": "Question 68: mark your level.",
+                "hu": "68. kérdés: jelöld meg a szinted."
+              }
+            },
+            {
+              "id": "q069",
+              "type": "semantic_differential",
+              "required": true,
+              "left": {
+                "en": "Calm",
+                "hu": "Nyugodt"
+              },
+              "right": {
+                "en": "Tense",
+                "hu": "Feszült"
+              },
+              "points": 7,
+              "text": {
+                "en": "Question 69: how do you feel?",
+                "hu": "69. kérdés: hogy érzed magad?"
+              }
+            },
+            {
+              "id": "q070",
+              "type": "matrix",
+              "scale": "agree5",
+              "required": true,
+              "statements": [
+                {
+                  "id": "q070_first",
+                  "text": {
+                    "en": "Matrix 70, first statement.",
+                    "hu": "70. mátrix, első állítás."
+                  }
+                },
+                {
+                  "id": "q070_second",
+                  "text": {
+                    "en": "Matrix 70, second statement.",
+                    "hu": "70. mátrix, második állítás."
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 70: rate each statement.",
+                "hu": "70. kérdés: értékeld az állításokat."
+              }
+            }
+          ]
+        },
+        {
+          "id": "page_08",
+          "items": [
+            {
+              "id": "q071",
+              "type": "text_short",
+              "required": false,
+              "max_length": 120,
+              "text": {
+                "en": "Question 71: explain briefly.",
+                "hu": "71. kérdés: röviden fejtsd ki."
+              }
+            },
+            {
+              "id": "q072",
+              "type": "likert",
+              "scale": "agree5",
+              "required": true,
+              "text": {
+                "en": "Statement 72 describes me well.",
+                "hu": "A(z) 72. állítás jól leír engem."
+              }
+            },
+            {
+              "id": "q073",
+              "type": "single_choice",
+              "required": true,
+              "options": [
+                {
+                  "code": "a",
+                  "text": {
+                    "en": "Option A",
+                    "hu": "A opció"
+                  }
+                },
+                {
+                  "code": "b",
+                  "text": {
+                    "en": "Option B",
+                    "hu": "B opció"
+                  }
+                },
+                {
+                  "code": "c",
+                  "text": {
+                    "en": "Option C",
+                    "hu": "C opció"
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 73: pick one option.",
+                "hu": "73. kérdés: válassz egy opciót."
+              }
+            },
+            {
+              "id": "q074",
+              "type": "multi_choice",
+              "required": false,
+              "min_select": 0,
+              "max_select": 2,
+              "options": [
+                {
+                  "code": "a",
+                  "text": {
+                    "en": "Option A",
+                    "hu": "A opció"
+                  }
+                },
+                {
+                  "code": "b",
+                  "text": {
+                    "en": "Option B",
+                    "hu": "B opció"
+                  }
+                },
+                {
+                  "code": "c",
+                  "text": {
+                    "en": "Option C",
+                    "hu": "C opció"
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 74: pick up to two options.",
+                "hu": "74. kérdés: válassz legfeljebb kettőt."
+              }
+            },
+            {
+              "id": "q075",
+              "type": "slider",
+              "required": true,
+              "min": 0,
+              "max": 10,
+              "step": 1,
+              "text": {
+                "en": "Question 75: rate on the slider.",
+                "hu": "75. kérdés: értékeld a csúszkán."
+              }
+            },
+            {
+              "id": "q076",
+              "type": "numeric",
+              "required": false,
+              "integer": true,
+              "min": 0,
+              "max": 100,
+              "unit": "min",
+              "text": {
+                "en": "Question 76: enter a whole number.",
+                "hu": "76. kérdés: adj meg egy egész számot."
+              }
+            },
+            {
+              "id": "q077",
+              "type": "dropdown",
+              "required": true,
+              "options": [
+                {
+                  "code": "low",
+                  "text": {
+                    "en": "Low",
+                    "hu": "Alacsony"
+                  }
+                },
+                {
+                  "code": "medium",
+                  "text": {
+                    "en": "Medium",
+                    "hu": "Közepes"
+                  }
+                },
+                {
+                  "code": "high",
+                  "text": {
+                    "en": "High",
+                    "hu": "Magas"
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 77: choose a level.",
+                "hu": "77. kérdés: válassz szintet."
+              }
+            },
+            {
+              "id": "q078",
+              "type": "vas",
+              "required": true,
+              "length_mm": 100,
+              "anchors": [
+                {
+                  "en": "Not at all",
+                  "hu": "Egyáltalán nem"
+                },
+                {
+                  "en": "Extremely",
+                  "hu": "Rendkívül"
+                }
+              ],
+              "text": {
+                "en": "Question 78: mark your level.",
+                "hu": "78. kérdés: jelöld meg a szinted."
+              }
+            },
+            {
+              "id": "q079",
+              "type": "semantic_differential",
+              "required": true,
+              "left": {
+                "en": "Calm",
+                "hu": "Nyugodt"
+              },
+              "right": {
+                "en": "Tense",
+                "hu": "Feszült"
+              },
+              "points": 7,
+              "text": {
+                "en": "Question 79: how do you feel?",
+                "hu": "79. kérdés: hogy érzed magad?"
+              }
+            },
+            {
+              "id": "q080",
+              "type": "matrix",
+              "scale": "agree5",
+              "required": true,
+              "statements": [
+                {
+                  "id": "q080_first",
+                  "text": {
+                    "en": "Matrix 80, first statement.",
+                    "hu": "80. mátrix, első állítás."
+                  }
+                },
+                {
+                  "id": "q080_second",
+                  "text": {
+                    "en": "Matrix 80, second statement.",
+                    "hu": "80. mátrix, második állítás."
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 80: rate each statement.",
+                "hu": "80. kérdés: értékeld az állításokat."
+              }
+            }
+          ]
+        },
+        {
+          "id": "page_09",
+          "items": [
+            {
+              "id": "q081",
+              "type": "text_short",
+              "required": false,
+              "max_length": 120,
+              "text": {
+                "en": "Question 81: explain briefly.",
+                "hu": "81. kérdés: röviden fejtsd ki."
+              }
+            },
+            {
+              "id": "q082",
+              "type": "likert",
+              "scale": "agree5",
+              "required": true,
+              "text": {
+                "en": "Statement 82 describes me well.",
+                "hu": "A(z) 82. állítás jól leír engem."
+              }
+            },
+            {
+              "id": "q083",
+              "type": "single_choice",
+              "required": true,
+              "options": [
+                {
+                  "code": "a",
+                  "text": {
+                    "en": "Option A",
+                    "hu": "A opció"
+                  }
+                },
+                {
+                  "code": "b",
+                  "text": {
+                    "en": "Option B",
+                    "hu": "B opció"
+                  }
+                },
+                {
+                  "code": "c",
+                  "text": {
+                    "en": "Option C",
+                    "hu": "C opció"
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 83: pick one option.",
+                "hu": "83. kérdés: válassz egy opciót."
+              }
+            },
+            {
+              "id": "q084",
+              "type": "multi_choice",
+              "required": false,
+              "min_select": 0,
+              "max_select": 2,
+              "options": [
+                {
+                  "code": "a",
+                  "text": {
+                    "en": "Option A",
+                    "hu": "A opció"
+                  }
+                },
+                {
+                  "code": "b",
+                  "text": {
+                    "en": "Option B",
+                    "hu": "B opció"
+                  }
+                },
+                {
+                  "code": "c",
+                  "text": {
+                    "en": "Option C",
+                    "hu": "C opció"
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 84: pick up to two options.",
+                "hu": "84. kérdés: válassz legfeljebb kettőt."
+              }
+            },
+            {
+              "id": "q085",
+              "type": "slider",
+              "required": true,
+              "min": 0,
+              "max": 10,
+              "step": 1,
+              "text": {
+                "en": "Question 85: rate on the slider.",
+                "hu": "85. kérdés: értékeld a csúszkán."
+              }
+            },
+            {
+              "id": "q086",
+              "type": "numeric",
+              "required": false,
+              "integer": true,
+              "min": 0,
+              "max": 100,
+              "unit": "min",
+              "text": {
+                "en": "Question 86: enter a whole number.",
+                "hu": "86. kérdés: adj meg egy egész számot."
+              }
+            },
+            {
+              "id": "q087",
+              "type": "dropdown",
+              "required": true,
+              "options": [
+                {
+                  "code": "low",
+                  "text": {
+                    "en": "Low",
+                    "hu": "Alacsony"
+                  }
+                },
+                {
+                  "code": "medium",
+                  "text": {
+                    "en": "Medium",
+                    "hu": "Közepes"
+                  }
+                },
+                {
+                  "code": "high",
+                  "text": {
+                    "en": "High",
+                    "hu": "Magas"
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 87: choose a level.",
+                "hu": "87. kérdés: válassz szintet."
+              }
+            },
+            {
+              "id": "q088",
+              "type": "vas",
+              "required": true,
+              "length_mm": 100,
+              "anchors": [
+                {
+                  "en": "Not at all",
+                  "hu": "Egyáltalán nem"
+                },
+                {
+                  "en": "Extremely",
+                  "hu": "Rendkívül"
+                }
+              ],
+              "text": {
+                "en": "Question 88: mark your level.",
+                "hu": "88. kérdés: jelöld meg a szinted."
+              }
+            },
+            {
+              "id": "q089",
+              "type": "semantic_differential",
+              "required": true,
+              "left": {
+                "en": "Calm",
+                "hu": "Nyugodt"
+              },
+              "right": {
+                "en": "Tense",
+                "hu": "Feszült"
+              },
+              "points": 7,
+              "text": {
+                "en": "Question 89: how do you feel?",
+                "hu": "89. kérdés: hogy érzed magad?"
+              }
+            },
+            {
+              "id": "q090",
+              "type": "matrix",
+              "scale": "agree5",
+              "required": true,
+              "statements": [
+                {
+                  "id": "q090_first",
+                  "text": {
+                    "en": "Matrix 90, first statement.",
+                    "hu": "90. mátrix, első állítás."
+                  }
+                },
+                {
+                  "id": "q090_second",
+                  "text": {
+                    "en": "Matrix 90, second statement.",
+                    "hu": "90. mátrix, második állítás."
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 90: rate each statement.",
+                "hu": "90. kérdés: értékeld az állításokat."
+              }
+            }
+          ]
+        },
+        {
+          "id": "page_10",
+          "items": [
+            {
+              "id": "q091",
+              "type": "text_short",
+              "required": false,
+              "max_length": 120,
+              "text": {
+                "en": "Question 91: explain briefly.",
+                "hu": "91. kérdés: röviden fejtsd ki."
+              }
+            },
+            {
+              "id": "q092",
+              "type": "likert",
+              "scale": "agree5",
+              "required": true,
+              "text": {
+                "en": "Statement 92 describes me well.",
+                "hu": "A(z) 92. állítás jól leír engem."
+              }
+            },
+            {
+              "id": "q093",
+              "type": "single_choice",
+              "required": true,
+              "options": [
+                {
+                  "code": "a",
+                  "text": {
+                    "en": "Option A",
+                    "hu": "A opció"
+                  }
+                },
+                {
+                  "code": "b",
+                  "text": {
+                    "en": "Option B",
+                    "hu": "B opció"
+                  }
+                },
+                {
+                  "code": "c",
+                  "text": {
+                    "en": "Option C",
+                    "hu": "C opció"
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 93: pick one option.",
+                "hu": "93. kérdés: válassz egy opciót."
+              }
+            },
+            {
+              "id": "q094",
+              "type": "multi_choice",
+              "required": false,
+              "min_select": 0,
+              "max_select": 2,
+              "options": [
+                {
+                  "code": "a",
+                  "text": {
+                    "en": "Option A",
+                    "hu": "A opció"
+                  }
+                },
+                {
+                  "code": "b",
+                  "text": {
+                    "en": "Option B",
+                    "hu": "B opció"
+                  }
+                },
+                {
+                  "code": "c",
+                  "text": {
+                    "en": "Option C",
+                    "hu": "C opció"
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 94: pick up to two options.",
+                "hu": "94. kérdés: válassz legfeljebb kettőt."
+              }
+            },
+            {
+              "id": "q095",
+              "type": "slider",
+              "required": true,
+              "min": 0,
+              "max": 10,
+              "step": 1,
+              "text": {
+                "en": "Question 95: rate on the slider.",
+                "hu": "95. kérdés: értékeld a csúszkán."
+              }
+            },
+            {
+              "id": "q096",
+              "type": "numeric",
+              "required": false,
+              "integer": true,
+              "min": 0,
+              "max": 100,
+              "unit": "min",
+              "text": {
+                "en": "Question 96: enter a whole number.",
+                "hu": "96. kérdés: adj meg egy egész számot."
+              }
+            },
+            {
+              "id": "q097",
+              "type": "dropdown",
+              "required": true,
+              "options": [
+                {
+                  "code": "low",
+                  "text": {
+                    "en": "Low",
+                    "hu": "Alacsony"
+                  }
+                },
+                {
+                  "code": "medium",
+                  "text": {
+                    "en": "Medium",
+                    "hu": "Közepes"
+                  }
+                },
+                {
+                  "code": "high",
+                  "text": {
+                    "en": "High",
+                    "hu": "Magas"
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 97: choose a level.",
+                "hu": "97. kérdés: válassz szintet."
+              }
+            },
+            {
+              "id": "q098",
+              "type": "vas",
+              "required": true,
+              "length_mm": 100,
+              "anchors": [
+                {
+                  "en": "Not at all",
+                  "hu": "Egyáltalán nem"
+                },
+                {
+                  "en": "Extremely",
+                  "hu": "Rendkívül"
+                }
+              ],
+              "text": {
+                "en": "Question 98: mark your level.",
+                "hu": "98. kérdés: jelöld meg a szinted."
+              }
+            },
+            {
+              "id": "q099",
+              "type": "semantic_differential",
+              "required": true,
+              "left": {
+                "en": "Calm",
+                "hu": "Nyugodt"
+              },
+              "right": {
+                "en": "Tense",
+                "hu": "Feszült"
+              },
+              "points": 7,
+              "text": {
+                "en": "Question 99: how do you feel?",
+                "hu": "99. kérdés: hogy érzed magad?"
+              }
+            },
+            {
+              "id": "q100",
+              "type": "matrix",
+              "scale": "agree5",
+              "required": true,
+              "statements": [
+                {
+                  "id": "q100_first",
+                  "text": {
+                    "en": "Matrix 100, first statement.",
+                    "hu": "100. mátrix, első állítás."
+                  }
+                },
+                {
+                  "id": "q100_second",
+                  "text": {
+                    "en": "Matrix 100, second statement.",
+                    "hu": "100. mátrix, második állítás."
+                  }
+                }
+              ],
+              "text": {
+                "en": "Question 100: rate each statement.",
+                "hu": "100. kérdés: értékeld az állításokat."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -4,11 +4,30 @@ Kérdőívek, válaszadások és eseménynaplók kezelésére szolgáló REST AP
 
 ## Előfeltételek
 
-- [Docker](https://www.docker.com/) és Docker Compose
+- [Docker](https://www.docker.com/)
 
 ## Indítás és leállítás
 
-1. **Alkalmazás indítása** (a repó gyökérkönyvtárából):
+1. **Konfigurációs fájlok, és a virtuális környezet** (a Backend mappában):
+
+   **_Virtuális Környezet_**
+
+   ```bash
+   cd "C:\MK_MTFKF\Questionaire Module\questionnaire-modul\Backend"
+   python -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   pip install -r requirements.txt
+   ```
+
+   **_Konfigurációs Fájl_**
+
+   ```bash
+   Backend/.env
+   DATABASE_URL=postgresql://kerdoiv_Admin:Admin123@localhost:5433/kerdoiv
+   BASE_URL=http://localhost:8080
+   ```
+
+2. **Alkalmazás indítása** (a repó gyökérkönyvtárából):
 
    ```bash
    docker compose up -d --build
@@ -16,7 +35,7 @@ Kérdőívek, válaszadások és eseménynaplók kezelésére szolgáló REST AP
 
    _(Windows-on a `start-questionaire-module.bat` futtatásával is elindítható, ami automatikusan megnyitja a böngészőben a felületeket.)_
 
-2. **Leállítás:**
+3. **Leállítás:**
    ```bash
    docker compose down
    ```
